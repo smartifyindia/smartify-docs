@@ -281,6 +281,19 @@ The IR Blaster w/ Analog Screen includes a built-in temperature and humidity dis
 """,
 }
 
+# Electrical models differ in terminals, neutral requirements and load limits.
+# Do not apply one model's wiring diagram or ratings to an entire category.
+for electrical_category in ("switches", "panels", "retrofit", "led-controllers"):
+    INSTALL_GUIDES[electrical_category] = """
+## Installation and wiring
+
+Installation must be performed by a qualified electrician. Isolate the circuit
+and verify it is de-energized before working on it. Use the device-specific wiring diagram
+supplied with the exact model, and check its published specifications and load limits.
+Neutral requirements, terminal labels, supported loads and mounting vary by model.
+Contact Smartify support if the diagram or product specifications are unavailable or unclear.
+"""
+
 # ── Category-level installation page descriptions ─────────────────────────────
 CATEGORY_OVERVIEW = {
     "switches": (
@@ -582,7 +595,7 @@ def category_index(slug: str, title: str, products: list[dict]) -> str:
         card_desc = f"{desc}{srp_str}" if srp_str else desc
         safe_title = mdx_text(p["name"]).replace('"', "&quot;")
         product_links.append(
-            f'  <Card href="/docs/{slug}/{link_slug}" title="{safe_title}">\n    {card_desc}\n  </Card>'
+            f'  <Card href="/docs/products/{slug}/{link_slug}" title="{safe_title}">\n    {card_desc}\n  </Card>'
         )
 
     products_cards = "<Cards>\n" + "\n".join(product_links) + "\n</Cards>"
@@ -609,7 +622,7 @@ def top_level_index(by_category: dict) -> str:
         safe_title = data["title"].replace('"', "&quot;")
         desc = CATEGORY_OVERVIEW.get(slug, "")
         card_items.append(
-            f'  <Card href="./{slug}" title="{safe_title}">\n    {desc}\n  </Card>'
+            f'  <Card href="/docs/products/{slug}" title="{safe_title}">\n    {desc}\n  </Card>'
         )
     cards_block = "<Cards>\n" + "\n".join(card_items) + "\n</Cards>"
 
@@ -624,12 +637,12 @@ This is the technical documentation for **Smartify** — a Zigbee 3.0 smart home
 
 | Section | What you'll find |
 |---|---|
-| [Getting Started](./getting-started) | Gateway setup, Home Assistant install, first device pairing |
-| [Why Smartify](./why-smartify) | How Zigbee compares to WiFi switches, platform independence, Indian market fit |
+| [Getting Started](/docs/products/getting-started) | Gateway setup, Home Assistant install, first device pairing |
+| [Why Smartify](/docs/products/why-smartify) | How Zigbee compares to WiFi switches, platform independence, Indian market fit |
 | [Products](#products) | Specs, wiring, and integration details for every device in the catalog |
-| [Support](./support) | Troubleshooting, contact info, community links |
-| [Warranty](./warranty) | 5-year warranty terms and how to make a claim |
-| [For Installers](./for-installers) | Pairing & reset procedures, Home Assistant config, wiring reference, dealer onboarding |
+| [Support](/docs/products/support) | Troubleshooting, contact info, community links |
+| [Warranty](/docs/products/warranty) | 5-year warranty terms and how to make a claim |
+| [For Installers](/docs/for-installers) | Pairing & reset procedures, Home Assistant config, wiring reference, dealer onboarding |
 
 ## Products
 
@@ -715,7 +728,7 @@ description: "How Smartify compares to typical WiFi smart home products — prot
 | **Mesh range** | Self-healing mesh — every mains device extends coverage | Point-to-point — dead zones common in large homes |
 | **Network load** | Separate Zigbee radio — zero WiFi congestion | Adds every device to your WiFi router |
 | **Interoperability** | Open standard — works with Home Assistant, HomeKit, Alexa, Google | Locked to vendor app; cross-brand automations unreliable |
-| **Wiring** | Fits standard Indian 3-module flush boxes — no new wiring | Same, but often requires neutral wire |
+| **Wiring** | Installation and neutral requirements depend on the exact model | Varies by brand and model |
 | **Retrofit** | Relay and dimmer modules fit behind existing switches | Limited retrofit options |
 | **Longevity** | Zigbee 3.0 is a decade-old open standard with broad support | Vendor may discontinue app or cloud service |
 
@@ -732,7 +745,7 @@ If a platform stops supporting a feature, you can switch to another without repl
 ## Built for Indian homes
 
 - All switches fit **standard 3-module and 4-module flush boxes** used across India — no custom boxes or special backboxes
-- Neutral wire is **not required** for switch modules — works in older wiring layouts
+- Neutral requirements vary by model and installation; consult the device-specific wiring diagram and Smartify support
 - Retrofit relays and dimmers fit **behind existing switches** — no visible hardware change
 - Tested for **230V / 50Hz** mains with Indian load profiles (fans, geysers, AC units)
 """
@@ -960,144 +973,30 @@ mosquitto_pub -t zigbee2mqtt/bridge/request/permit_join -m '{"value": true, "tim
 def for_installers_wiring() -> str:
     return """---
 title: "Wiring Reference"
-description: "Load ratings, wiring diagrams, and compatibility notes for Smartify switches, retrofit relays, dimmers, LED controllers, and shutter modules."
+description: "How to find model-specific installation and electrical specifications."
 ---
 
-<Callout type="info">
-  All TAC smart switches and retrofit relays work **without a neutral wire** — Live and Load only. TOQ panels require neutral.
-</Callout>
+## Before installation
 
-## Load Ratings
+Installation must be performed by a qualified electrician. Isolate the circuit
+and verify it is de-energized before working on it. Use the device-specific wiring diagram
+supplied with the exact model, and check the product specifications and load limits.
 
-| Device | Rating | Notes |
-|---|---|---|
-| TAC standard switch (1–6G) | 10A / 2300W per channel | Shared L input, separate output per gang |
-| TAC HL heavy-load switch | 16A / 3680W | Pumps, geysers, high-draw loads |
-| TAC F fan switch | 1A / 230W | Fan speed control only |
-| Retrofit relay 1Ch (standard) | 4A | Behind existing switch, no rewiring |
-| Retrofit relay 1Ch (heavy) | 40A | Pumps, geysers, HVAC compressors |
-| Retrofit relay 2Ch | 4A per channel | 2 independent circuits, 1 module |
-| Retrofit dimmer 1Ch | 200W resistive / 100W LED | Phase-cut — dimmable loads only |
-| 0–10V dimmer | — | Commercial LED drivers with 0–10V input |
-| Shutter module | 5A / 1150W | AC motors with end-stop protection only |
-| TAC SH shutter switch | 5A | Premium wall-switch shutter control |
+Neutral requirements, terminal labels, mounting, and compatible loads vary by model.
+Do not assume that instructions for a retrofit module apply to a wall switch, or that
+a shutter switch and a shutter module have the same motor connections or ratings.
+For example, the catalog lists the Layer Shutter module at 2A; check its exact
+specifications and the motor requirements before installation.
 
-## TAC Smart Switches
+## Find the product
 
-No neutral required. Each gang has its own output terminal; all share a single L input.
+- [TAC switches](/docs/products/switches)
+- [Panels](/docs/products/panels)
+- [Retrofit relays, dimmers and shutter controls](/docs/products/retrofit)
+- [LED controllers](/docs/products/led-controllers)
 
-```mermaid
-flowchart LR
-  ML([Mains Live]) --> L[L — shared input]
-  L --> L1[L1 — Load 1]
-  L --> L2[L2 — Load 2]
-  L --> L3[L3 — Load 3\nmulti-gang only]
-```
-
-## Retrofit Relay
-
-Installs **behind the existing wall switch** — no rewiring, no new backbox. The existing switch toggles locally; Zigbee overrides it remotely.
-
-```mermaid
-flowchart LR
-  ML([Mains Live]) --> L[L — input]
-  SW([Existing Switch]) --> S1[S1 — local toggle]
-  L --> RL{{Retrofit Relay}}
-  S1 --> RL
-  RL --> L1[L1 — Load output]
-```
-
-**Standard (4A)** — lighting, fans, general loads.
-**Heavy-duty (40A)** — pumps, geysers, AC compressors, high-inrush motors.
-
-## Retrofit Dimmer
-
-<Callout type="warn">
-  Phase-cut dimming only. **Not compatible** with non-dimmable LED drivers, fluorescent fixtures, or motors.
-</Callout>
-
-```mermaid
-flowchart LR
-  ML([Mains Live]) --> L[L — input]
-  L --> DIM{{Retrofit Dimmer}}
-  DIM --> L1[L1 — Dimmable Load]
-```
-
-- Minimum load: **5W**
-- Maximum load: **200W resistive / 100W dimmable LED**
-- Dimmable LED drivers must be explicitly rated for phase-cut dimming
-
-### 0–10V Dimmer
-
-For **commercial LED drivers** with a 0–10V control input (common in offices, retail, hospitality).
-
-```mermaid
-flowchart LR
-  ML([Mains Live]) --> L[L — power input]
-  L --> DIM{{0-10V Dimmer}}
-  DIM --> L1[L1 — switched output]
-  DIM --> DP[DIM+ / DIM−\n0–10V signal]
-  L1 --> LED([LED Driver])
-  DP --> LED
-```
-
-## LED Controllers
-
-### CV-RGB+CCT (Constant Voltage)
-
-For 12V or 24V LED strip lights. Controls RGB colour + warm/cool colour temperature simultaneously.
-
-```mermaid
-flowchart LR
-  PS([12V / 24V DC PSU]) --> CTRL{{CV-RGB+CCT\nController}}
-  CTRL --> R[R — Red]
-  CTRL --> G[G — Green]
-  CTRL --> B[B — Blue]
-  CTRL --> WW[WW — Warm White]
-  CTRL --> CW[CW — Cool White]
-```
-
-### CC-CCT (Constant Current)
-
-For current-fed LED fixtures and commercial downlights (350 mA / 500 mA / 700 mA).
-
-```mermaid
-flowchart LR
-  ML([Mains Live]) --> CTRL{{CC-CCT\nController}}
-  CTRL --> FIX([LED Fixture\n350 / 500 / 700 mA])
-```
-
-## Shutter / Blind Module
-
-<Callout type="warn">
-  AC motors only. Motor **must have built-in end-stop protection** — do not use with motors lacking end-stops.
-</Callout>
-
-```mermaid
-flowchart LR
-  ML([Mains Live]) --> L[L — input]
-  L --> SH{{Shutter Module}}
-  SH --> L1[L1 — Motor Up]
-  SH --> L2[L2 — Motor Down]
-```
-
-The module detects end-stop via current sensing. Configure travel time in the Zigbee coordinator after installation.
-
-## TOQ Touch Panels
-
-TOQ panels **replace** the existing switch backbox. They require a **neutral wire** in addition to Live.
-
-```mermaid
-flowchart LR
-  ML([Mains Live]) --> L[L]
-  N([Neutral]) --> NT[N]
-  L --> TOQ{{TOQ Panel}}
-  NT --> TOQ
-  TOQ --> L1[L1 — Load 1]
-  TOQ --> L2[L2 — Load 2\nmulti-output variants]
-```
-
-Available in 1-gang, 2-gang, and 3-gang backbox form factors.
+Contact Smartify support if the device-specific wiring diagram or product
+specifications are unavailable or unclear.
 """
 
 
@@ -1394,9 +1293,30 @@ def copy_images(src: Path, dest_dir: Path) -> tuple[int, int]:
     return count, skipped
 
 
+def normalize_known_catalog_discrepancies(product: dict) -> dict:
+    """Preserve the verified IMS 609 correction until the catalog is updated."""
+    if product.get("sku") != "38676065011":
+        return product
+    product = dict(product)
+    product["name"] = "TOQ 10T+3S"
+    description = dict(product.get("description") or {})
+    for field, value in description.items():
+        if isinstance(value, str):
+            for old, new in (("TOQ 10T+2S", "TOQ 10T+3S"),
+                             ("two integrated 6A utility sockets", "three integrated 6A utility sockets"),
+                             ("dual power outlet", "triple power outlet"),
+                             ("two sockets", "three sockets"),
+                             ("two power outlets", "three power outlets"),
+                             ("Sockets: 2 integrated", "Sockets: 3 integrated")):
+                value = value.replace(old, new)
+            description[field] = value
+    product["description"] = description
+    return product
+
+
 def main():
     print("Loading products.json…")
-    products = json.loads(PRODUCTS_JSON.read_text())
+    products = [normalize_known_catalog_discrepancies(p) for p in json.loads(PRODUCTS_JSON.read_text())]
     print(f"  {len(products)} products loaded")
 
     # Group products by output folder slug
@@ -1456,33 +1376,8 @@ def main():
     write_file(CONTENT_DIR / "support.mdx", support_page())
     write_file(CONTENT_DIR / "warranty.mdx", warranty_page())
 
-    # ── Write for-installers ───────────────────────────────────────────────────
-    print("\nWriting for-installers…")
-    fi_dir = DOCS_DIR / "for-installers"
-    write_file(fi_dir / "index.mdx", for_installers_index())
-    write_file(fi_dir / "gateway-selection.mdx", for_installers_gateway_selection())
-    write_file(fi_dir / "wiring-reference.mdx", for_installers_wiring())
-    write_file(fi_dir / "pairing-and-reset.mdx", for_installers_pairing())
-    write_file(fi_dir / "home-assistant-config.mdx", for_installers_ha_config())
-    write_file(fi_dir / "estimate-workflow.mdx", for_installers_estimate_workflow())
-    write_file(fi_dir / "dealer-onboarding.mdx", for_installers_dealer())
-    write_file(
-        fi_dir / "meta.json",
-        json.dumps({
-            "title": "Installation Guides",
-            "description": "Wiring, pairing, and configuration guides",
-            "root": True,
-            "pages": [
-                "index",
-                "gateway-selection",
-                "wiring-reference",
-                "pairing-and-reset",
-                "home-assistant-config",
-                "estimate-workflow",
-                "dealer-onboarding",
-            ],
-        }, indent=2),
-    )
+    # The installer pages are curated; only the wiring reference is generated.
+    write_file(DOCS_DIR / "for-installers" / "wiring-reference.mdx", for_installers_wiring())
 
     # ── Write products meta.json ──────────────────────────────────────────────
     product_slugs = [s for s, _ in sorted(by_slug.items(), key=lambda x: x[1]["order"])]
@@ -1506,13 +1401,6 @@ def main():
         }, indent=2),
     )
 
-    # ── Write root meta.json ──────────────────────────────────────────────────
-    write_file(
-        DOCS_DIR / "meta.json",
-        json.dumps({
-            "pages": ["products", "for-installers", "smartify-pro"],
-        }, indent=2),
-    )
     print("\n✓ All MDX files written")
 
     # ── Copy images ────────────────────────────────────────────────────────────

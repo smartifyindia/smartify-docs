@@ -2,10 +2,10 @@
   "title": "Gateways & Hubs",
   "pages": [
     "index",
-    "zigbee-gateway-wired",
-    "zigbee-gateway-matter",
     "convergia",
-    "zigbee-vrv-gateway",
-    "zigbee-dali-gateway"
+    "zigbee-dali-gateway",
+    "zigbee-gateway-matter",
+    "zigbee-gateway-wired",
+    "zigbee-vrv-gateway"
   ]
 }
