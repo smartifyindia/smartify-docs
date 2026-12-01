@@ -225,8 +225,9 @@ The shutter module controls motorised curtains, blinds, and shutters:
 
 ### VRV Gateway
 Bridges Zigbee to VRV/VRF air conditioning systems (Daikin, Mitsubishi, etc.).
-- Connect the RS-485 port to the VRV indoor unit or centralised controller.
-- Configure address and baud rate per your VRV system documentation.
+- Wire the gateway's X, Y terminals to the VRF communication port (X, Y) of the VRV/VRF system.
+- Power the gateway from its external adapter. Do not connect 220V directly.
+- Confirm your VRV/VRF system is compatible before installation.
 
 ### DALI Gateway
 Bridges Zigbee to DALI-2 lighting systems.
@@ -298,7 +299,8 @@ Contact Smartify support if the diagram or product specifications are unavailabl
 CATEGORY_OVERVIEW = {
     "switches": (
         "In-wall Zigbee smart switches in the TAC series. "
-        "Single, double, triple, quad, heavy-load, fan speed, scene switch, and curtain variants. "
+        "Single, double, triple, quad, heavy-load, scene switch, and curtain variants. "
+        "The series also includes the TAC F, a wall fan regulator that is not smart. "
         "Compatible with standard Indian flush boxes."
     ),
     "panels": (
@@ -650,7 +652,7 @@ This is the technical documentation for **Smartify** — a Zigbee 3.0 smart home
 
 ## Compatible Platforms
 
-All Smartify devices use **Zigbee 3.0**. Supported platforms:
+Smartify smart devices connect over **Zigbee 3.0** unless their product page lists another protocol. The TAC F fan regulator is not smart and does not connect to a platform. Supported platforms:
 
 - **Home Assistant** — local control, no cloud required (recommended)
 - **Apple HomeKit** — via Matter-compatible gateway

@@ -1,6 +1,6 @@
 ---
 title: "Core VRV"
-description: "A dedicated gateway that integrates VRV/VRF HVAC systems into a Zigbee-based smart automation ecosystem. Connects to the VRV/VRF outdoor unit via LAN cable and communicates wirelessly with a Zigbee gateway."
+description: "A dedicated gateway that integrates VRV/VRF HVAC systems into a Zigbee-based smart automation ecosystem. Connects to the VRF communication port (X, Y) of the VRV/VRF system and communicates wirelessly with a Zigbee gateway."
 ---
 
 ![Core VRV](/images/Zigbee%20VRV%20Gateway.png)
@@ -15,7 +15,7 @@ description: "A dedicated gateway that integrates VRV/VRF HVAC systems into a Zi
 
 ## Description
 
-A dedicated gateway that integrates VRV/VRF HVAC systems into a Zigbee-based smart automation ecosystem. Connects to the VRV/VRF outdoor unit via LAN cable and communicates wirelessly with a Zigbee gateway.
+A dedicated gateway that integrates VRV/VRF HVAC systems into a Zigbee-based smart automation ecosystem. Connects to the VRF communication port (X, Y) of the VRV/VRF system and communicates wirelessly with a Zigbee gateway.
 
 Enables remote control, real-time monitoring, and automation of the entire VRV/VRF air conditioning system through the Zigbee automation platform — without modifying the HVAC hardware.
 
@@ -24,7 +24,7 @@ Enables remote control, real-time monitoring, and automation of the entire VRV/V
 | Specification | Value |
 |---|---|
 | Recommended Load | Compatible VRV/VRF systems |
-| Installation | Indoor, wired LAN connection to outdoor unit |
+| Installation | Indoor, wired to the VRF communication port (X, Y) |
 | Compatibility | Zigbee automation platforms |
 | Communication Protocol | Zigbee |
 | AC Interface | X, Y (VRF communication port) |
@@ -48,8 +48,9 @@ Enables remote control, real-time monitoring, and automation of the entire VRV/V
 
 ### VRV Gateway
 Bridges Zigbee to VRV/VRF air conditioning systems (Daikin, Mitsubishi, etc.).
-- Connect the RS-485 port to the VRV indoor unit or centralised controller.
-- Configure address and baud rate per your VRV system documentation.
+- Wire the gateway's X, Y terminals to the VRF communication port (X, Y) of the VRV/VRF system.
+- Power the gateway from its external adapter. Do not connect 220V directly.
+- Confirm your VRV/VRF system is compatible before installation.
 
 ### DALI Gateway
 Bridges Zigbee to DALI-2 lighting systems.
