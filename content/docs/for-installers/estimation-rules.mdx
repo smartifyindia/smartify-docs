@@ -1,0 +1,147 @@
+---
+title: "Estimation Rules"
+description: "How Smartify counts devices for an estimate: circuits per room, panel options, dimming, hubs, IR, curtains and what stays out of scope."
+---
+
+These are the rules Smartify's estimator uses to count devices for a home automation estimate. Instructions given for a specific project (a product choice, a quantity, a hub per room) override them for that project, and each override is listed in the estimate's assumptions.
+
+This page covers what goes into an estimate and how many of each. Prices and commercial terms are not covered here: use [**pro.smartify.in**](https://pro.smartify.in) for dealer pricing.
+
+## 1. A customer item list comes first
+
+When the customer sends a list of items with quantities and locations (a supplier RFQ or a "please quote for" table), quote exactly that list:
+
+- Only those items, in those quantities and places. No extra panel options, standard circuit counts or switch automation they did not list.
+- Add only what the listed items need to work: the hub (one Core LAN unless they name an ecosystem) and the module each item needs.
+- Listed items in washrooms or the kitchen are included (rule 4 does not apply to listed items).
+- Drivers, modules or accessories they ask Smartify to supply are supplied and priced, never marked "by customer".
+- Tunable or dimmable client lights: one Lume CC-CCT per light unless they give circuits. No DALI unless they ask for it.
+- Curtain motors: AOK Zigbee Motor plus 1 m of AOK Curtain Track per motor when no track length is given. The final track is billed per metre on actuals.
+
+Questions back to the customer cover only what is needed to quote their items.
+
+## 2. Circuits per room
+
+**With an electrical plan** that shows real circuits (switchboard, looping or switched lighting layout): count the actual circuits per room from it.
+
+**With only a floor plan or a text brief**, use these standard counts:
+
+| Space | Circuits |
+|---|---|
+| Living | 10 |
+| Dining | 10 |
+| Each bedroom | 8 |
+| Study | 8 |
+| Passage, foyer, balcony, puja, utility and any other space | 4 each |
+
+Fans are included in these counts and are switched on/off only. Every estimate states which case applies and which document was used.
+
+## 3. Panel method
+
+There are three ways to make a switchboard smart:
+
+- **Retrofit:** Layer Relay 2 behind the existing switches (2 channels per unit)
+- **Smart panel:** TOQ (touch) or TAC (tactile)
+- **Mix:** retrofit in some rooms and smart panels in others, to optimise price
+
+If the customer names a method, use it. If not, give four options, in this order:
+
+1. **Retrofit:** Layer Relay 2 everywhere
+2. **TOQ:** TOQ panels everywhere
+3. **Hybrid:** TOQ panels in living and dining, Layer Relay 2 retrofit everywhere else
+4. **TAC:** TAC everywhere
+
+"Touch panel", "TOQ" or "smart panel" means the standard TOQ range (TOQ 4T, 8T, 10T and so on). TOQ Edge panels are used only when the customer asks for them by name.
+
+Match the channel count to the circuits: 10 circuits = 5 x Layer Relay 2, or 1 x TOQ 10T. When no single panel matches, take the next size up or combine panels (8 circuits on TAC = TAC 6 + TAC 2).
+
+**Two-way switches** (one load on two boards): count once for retrofit; put a button on both boards for TOQ or TAC.
+
+### TAC without an electrical plan
+
+With only a floor plan or brief, TAC is not sized from circuit counts. Use this fixed allocation:
+
+| Space | TAC |
+|---|---|
+| Living | 2 x TAC 6+ |
+| Dining | 2 x TAC 6+ |
+| Each bedroom | 1 x TAC 6+ |
+| Study | 1 x TAC 4 |
+| Passage, foyer, balcony, puja, utility and any other space | 1 x TAC 4 each |
+
+With an electrical plan, size TAC to the real circuits as above.
+
+## 4. Washrooms and kitchen
+
+- Working from assumptions (no electrical plan, or a plan that does not show their switchboards): nothing goes in washrooms or the kitchen. No circuits, no panels, no TAC.
+- Count their circuits only when the electrical plan actually shows a washroom or kitchen switchboard.
+- This holds even when the customer asks for panels there: keep them out until the switchboard layout is shared, and ask for it.
+- The estimate says that washrooms and kitchen are out of scope until their switchboard layout is shared.
+
+## 5. Geysers, heaters and pumps
+
+- **Geyser:** 1 x Layer Relay 1 HL per washroom geyser, only when the customer asks to automate the geyser. A geyser point on a drawing is not enough.
+- **Heater or pump:** 1 x Layer Relay 1 HL each, only when the customer asks for it.
+
+## 6. Dimming and lighting
+
+- **Dimming only:** Layer Dimmer 2 (2 channels per unit). With TOQ, the dimmers go behind the panel: 10 dimmable circuits on TOQ = 1 x TOQ 10T + 5 x Layer Dimmer 2.
+- **Drivers:** phase-cut dimmable, leading or trailing edge.
+
+**Dimmer planning limits.** Give lighting vendors these limits, not the ratings:
+
+| Module | Rated | Plan at most |
+|---|---|---|
+| Layer Dimmer 2 | 100W per channel | 75W per channel |
+| Layer Dimmer 1 | 200W (one channel) | 175W |
+
+A dimmable circuit above 75W goes on a Layer Dimmer 1 (up to 175W) or is split.
+
+- **Tunable white (CCT):** Lume CC-CCT only when tunable white is needed, never for plain dimming. When a room is CCT, all its circuits count as CCT, using the circuit counts in rule 2.
+  - CCT on more than 30% of the home's lighting: Core DALI (up to 64 DALI lights per gateway). DALI DT8 drivers are listed as supplied by the customer or lighting vendor.
+  - CCT on 30% or less: one Lume CC-CCT per CCT circuit.
+  - **Wiring already done** (interiors under way, handed over, or occupied): never Core DALI by default, because running the extra DALI wiring is assumed not possible. Use one Lume CC-CCT per CCT circuit, and note that DALI would have been preferred if the wiring can still be run.
+- **Strip lights needing colour or tuning:** Lume CV RGB+.
+- **Strip lights needing dimming only** (0-10V or constant voltage): Layer Dimmer Analog.
+
+## 7. Hubs
+
+- Count hubs floor by floor: one Core LAN per 1,000 sq ft of each floor (round up), then add the floors together.
+  - 3 floors of 2,000 sq ft each = 2 Core LAN x 3 floors = 6 Core LAN.
+  - A single floor of 2,500 sq ft = 3 Core LAN.
+- **HomeKit or Matter required:** Core Matter instead, counted the same way.
+- **Home Assistant required:** one Convergia for the home (it runs Home Assistant), plus Core Matter as coordinators, counted the same way.
+- **Area not given:** estimate each floor's area from the plan or the BHK size, and say so in the assumptions.
+
+## 8. ACs and TVs
+
+- One Reach IR per room that has an AC or a TV; one blaster covers both.
+- Core VRV only when the customer says it is a VRV system and a VRV controller is needed.
+
+## 9. Curtains
+
+Only when the customer wants curtain automation. There are two ways:
+
+- **Layer Shutter** (default): makes the customer's own AC curtain motor (4/5-core) smart. The customer buys the motor and track from their curtain vendor; Smartify supplies the Layer Shutter.
+- **AOK Zigbee Motor + AOK Curtain Track:** Smartify supplies the motor and track. The AOK motor is Zigbee and joins the hub directly, so it needs no Layer Shutter. Used only when the customer wants the motors and tracks from Smartify.
+
+**How many, when no window details are given:**
+
+- Areas: the living room, the dining room and each bedroom (no washrooms, kitchen or passages), unless the customer names the areas.
+- One layer per area by default; two per area when the customer says both layers (blackout and sheer) are automated.
+- Layer Shutter: 1 per layer per area.
+- AOK: 1 AOK Zigbee Motor + 1 m of AOK Curtain Track per layer per area. The actual track length depends on the window and is billed per metre on actuals.
+
+When actual windows are given: one per motorised layer on each window, the same way.
+
+## 10. Not included unless asked
+
+- Sensors, door locks, video door phones and screens (Interface range).
+- The TAC Anodized Aluminium Frame: TAC panels are quoted without it.
+
+## What every estimate states
+
+- Which case applies (electrical plan or standard counts) and which documents were read.
+- The property: type, floors, area per floor (and whether it was estimated), location.
+- Each area in scope, the circuit count used and where it came from.
+- What was assumed, and only the questions whose answers would change the device list.

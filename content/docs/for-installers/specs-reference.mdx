@@ -1,0 +1,136 @@
+---
+title: "Specifications Reference"
+description: "Load ratings, wall boxes, sizes and power for every Smartify product range on one page, for estimating and installation."
+---
+
+Key ratings for every current Smartify product, range by range. Values come from the Smartify product catalogue as of 8 December 2026. Planning limits for dimmers come from Smartify's [estimation rules](/docs/for-installers/estimation-rules).
+
+Values marked **To be confirmed** are being checked. Do not assume a value for them: ask Smartify support before you install or quote against them. Each product's own page has its full specification.
+
+<Callout type="warn">"Max switching" is the relay's rating. Plan loads at the "Recommended load" figure, and use an external contactor or SSR above it.</Callout>
+
+## TAC tactile switches
+
+All mains-powered TAC switches: 110–240V AC 50/60Hz, plate 86 × 86 × 10.5 mm, bottom shell depth 28 mm, 86 mounting box deeper than 50 mm, 2M or 2/3/4-gang GI box, -10°C to +60°C.
+
+| Product | SKU | Buttons | Max switching | Recommended load |
+|---|---|---|---|---|
+| TAC 1 | 701 | 1 | 10A | Up to 4A |
+| TAC 2 | 702 | 2 | 10A total, shared | Up to 4A per load |
+| TAC 3 | 703 | 3 | 10A total, shared | Up to 3A per load |
+| TAC 4 | 704 | 4 | 10A total, shared | Up to 2A per load |
+| TAC 6 | 705 | 6 | To be confirmed | To be confirmed |
+| TAC 6+ | 708 | 4 load + 2 scene | 10A total, shared across the 4 load buttons | Up to 2A per load |
+| TAC HL | 706 | 1 | 20A | Geysers, heaters, pumps, heavy appliances |
+| TAC SH | 707 | Open / Close / Stop | 150W motor | AC curtain or blind motor up to 150W |
+| TAC F | 711 | 1 fan (not smart) | 150W | One ceiling fan up to 150W |
+| TAC S | 710 | Socket (not smart) | 6A | 3-pin universal socket with switch |
+| TAC K | 712 | Rotary dial | No relay | Up to 3 lights or lighting groups |
+| TAC SS | 709 | 6 scene (battery) | No relay | Wireless, no wiring |
+
+- **TAC 6+:** needs live and neutral; a GI box at least 3 inches deep is recommended.
+- **TAC K:** plate 86 × 86 × 25.4 mm (knob 16 mm).
+- **TAC SS:** 2 × CR2032, plate 86 × 86 × 12 mm, magnetic or portable mount. Battery life: To be confirmed.
+- **Finishes:** To be confirmed.
+
+## TOQ touch panels
+
+All TOQ panels: 100–250V AC, Zigbee 3.0, tempered glass capacitive touch, 10A relay per channel, recommended load up to 4A per channel, fan channels up to 120W per fan, integrated sockets 6A. Each button can be set to toggle or momentary. Dimming is through a Layer dimmer behind the panel.
+
+| Product | SKU | Channels | Socket / USB | GI box |
+|---|---|---|---|---|
+| TOQ 4T | 601 | 4 | None | 2M |
+| TOQ 4T+1S | 602 | 4 | 6A socket, USB-A + USB-C | 4M |
+| TOQ 8T | 603 | 8 | None | 4M |
+| TOQ 10T | 604 | 10 | None | 6/8M |
+| TOQ 8T+1F | 605 | 8 + 1 fan | None | 6/8M |
+| TOQ 4T+2F | 606 | 4 + 2 fan | None | 4M |
+| TOQ 8T+1S | 607 | 8 | 6A socket | 6/8M |
+| TOQ 4T+2F+1S | 608 | 4 + 2 fan | 6A socket | 6/8M |
+| TOQ 10T+3S | 609 | 10 | Three 6A sockets | 12M |
+| TOQ 6T+1F+1S | 611 | 6 + 1 fan | 6A socket | 6/8M |
+| TOQ 1S+USB | 612 | Not smart | 6A 5-pin socket, USB-A + USB-C (18W) | 2M |
+
+- **TOQ 6T+1F+1S:** load and fan ratings To be confirmed.
+- **TOQ 7T+1F (610)** is discontinued; use TOQ 8T+1F.
+- **Plate size, projection, depth behind the wall, minimum box depth and standby power:** To be confirmed for every TOQ panel.
+- **Finish:** white or black glass, with silver, gold or black bezel.
+
+## Layer retrofit modules
+
+All Layer modules: Zigbee 3.0, IP20, install behind the switch or on DIN rail.
+
+| Product | SKU | Channels | Max switching | Recommended load | Size (mm) |
+|---|---|---|---|---|---|
+| Layer Relay 1 | 101 | 1 | 10A | Up to 4A | 52 × 47 × 18 |
+| Layer Relay 1 HL | 102 | 1 | 40A | Geysers, pumps, heavy appliances | To be confirmed |
+| Layer Relay 2 | 103 | 2 | 5A per channel (10A total) | Up to 4A per channel | 40 × 40 × 18 |
+| Layer Dimmer 1 | 104 | 1 | 200W | Plan up to 175W | 40 × 40 × 18 |
+| Layer Dimmer 2 | 105 | 2 | 100W per channel (200W total) | Plan up to 75W per channel | 40 × 40 × 18 |
+| Layer Shutter | 106 | 1 motor | 2A, 500W | AC motors only | 52 × 47 × 18 |
+| Layer Dimmer Analog | 107 | 1 | 0–10V signal, 20 mA | 0–10V LED drivers | 39 × 39 × 18 |
+
+- **Relays above the recommended load** need a contactor or SSR; the GI box depth then goes up to 3 inches.
+- **Dimmers:** dimmable fixtures or drivers only, phase-cut, leading or trailing edge.
+- **Layer Relay 1 HL:** proper cable sizing and circuit protection are mandatory; qualified installation only.
+- **Minimum back-box depth behind the switch:** To be confirmed.
+
+## Core gateways
+
+| Product | SKU | Devices | Connection | Power |
+|---|---|---|---|---|
+| Core LAN | 201 | To be confirmed | Ethernet (RJ45) | USB-C 5V 2A, or PoE through a converter |
+| Core LAN (WiFi) | 206 | To be confirmed | To be confirmed | To be confirmed |
+| Core Matter | 202 | Up to 128 | Ethernet; Zigbee and Thread | USB-C 5V 1A, or PoE through a converter |
+| Core DALI | 205 | Up to 64 DALI devices (DT6, DT8) | Ethernet (RJ45); 1 DALI bus | 24V DC, DIN rail |
+| Core VRV | 204 | VRV/VRF system | VRF X/Y port | External adapter; do not connect 230V directly |
+| Convergia | 203 | Local automation server | LAN; Zigbee, Matter, KNX, DALI, Modbus, RS-485, IR, RF and more | Intel NUC-based appliance |
+
+- **Core Matter:** 90 × 90 × 22 mm.
+- **Core DALI:** 110 × 53 × 65 mm, built-in DALI power supply (250 mA max), battery-backed clock.
+
+## Lume LED controllers
+
+| Product | SKU | For | Output | Size (mm) |
+|---|---|---|---|---|
+| Lume CV RGB+ | 401 | RGB+CCT strips, 12V or 24V | 5 channels (R, G, B, CW, WW), PWM | To be confirmed |
+| Lume CV Dim | 402 | Single-colour strips | 8A at 12–36V DC (up to 288W); 4A at 48V DC (192W) | 95 × 37 × 20 |
+| Lume CC-CCT | 403 | Tunable-white fixtures | 2 channels (WW + CW), constant current | To be confirmed |
+| Lume CC-CCT 12W | 404 | Tunable-white lights, 3–12W | 150–450 mA per channel (DIP), 100–240V AC input | 140 × 38 × 20.5 |
+| Lume CC-CCT 20W | 405 | Tunable-white lights, 12–20W | 300–1050 mA per channel (DIP), 100–240V AC input | 149 × 45 × 24 |
+
+- **Lume CC-CCT 12W and 20W** are Zigbee 3.0 and join Core LAN or Core Matter.
+- **Lume CV RGB+, CV Dim and CC-CCT (401–403):** radio, per-channel current and maximum strip length per unit To be confirmed.
+
+## Aware sensors
+
+| Product | SKU | Type | Power | Notes |
+|---|---|---|---|---|
+| Aware Contact | 501 | Door / window contact | CR2032 | 40 × 26 × 13 mm, magnet 26 × 9.5 × 11 mm |
+| Aware Motion | 502 | PIR + light level | CR2450 | 8 m range, 120°, ø52 × 46 mm |
+| Aware Vibration | 503 | Vibration / tamper | 2 × AAA | Reports every 30 minutes |
+| Aware Wave | 504 | mmWave presence | USB 5V 1A | 24 GHz radar, 0–10,000 lux sensing |
+| Aware Wave Pro | 505 | mmWave presence, ceiling | 100–250V AC | 0.3–9 m detection (6 m default) |
+
+## Reach IR and RF blasters
+
+| Product | SKU | Radio | IR range | Power | Size (mm) |
+|---|---|---|---|---|---|
+| Reach IR | 301 | Wi-Fi 2.4 GHz | Up to 8 m | Micro USB 5V 1A | 68 × 68 × 19.5 |
+| Reach IR+ | 302 | Wi-Fi 2.4 GHz, plus RF 433/315 MHz | Up to 8 m | Micro USB 5V 1A | 68 × 68 × 27 |
+| Reach IR Pro | 303 | Wi-Fi 2.4 GHz, with temperature and humidity | Up to 10 m | Micro USB 5V 1A | 65 × 65 × 17 |
+| Reach IR Zigbee | 304 | Zigbee | Up to 15 m, 120° | USB-C 5V 1A | 70 × 70 × 27 |
+
+IR needs line of sight to the devices it controls.
+
+## Interface screens and scene switches
+
+| Product | SKU | Radio | Mounting | Size (mm) |
+|---|---|---|---|---|
+| Interface 4 | 801 | Wi-Fi + Zigbee (built-in gateway) | 2M GI box, live and neutral | 86 × 86 × 36.2 with base |
+| Interface 10 | 802 | Wi-Fi + Zigbee + Bluetooth | 2M GI box, live and neutral; LAN preferred | 259 × 161 × 37 with base |
+| Interface 10A | 805 | To be confirmed | 2M GI box; PoE preferred | To be confirmed |
+| Interface 3.5 | 804 | To be confirmed | 2M GI box, live and neutral | To be confirmed |
+| Interface Scene | 803 | Zigbee (CR2430 battery) | Adhesive or portable | 86 × 86 × 13 |
+
+- **Interface 10A on a 230V adapter** needs live and neutral and a GI box at least 3 inches deep for the converter; on PoE no extra depth is needed.
