@@ -62,7 +62,6 @@ TO_CONFIRM = {
     "402": ["radio", "maximum strip length"],
     "403": ["radio", "input voltage"],
     "611": ["load per channel", "fan rating"],
-    "705": ["whether the buttons switch loads (catalogue says both 10A shared and no relay)"],
     "706": ["maximum geyser kW and pump HP"],
     "709": ["battery life"],
     "710": ["socket rating (6A in most fields, 16A in one)"],
@@ -70,7 +69,7 @@ TO_CONFIRM = {
     "805": ["radio", "size"],
 }
 TAC_FINISH = "finishes"
-DROP_FOR_CONFIRM = {"705": {"channels", "limitations"}, "401": {"protocol"}, "402": {"protocol"}, "403": {"protocol"}}
+DROP_FOR_CONFIRM = {"401": {"protocol"}, "402": {"protocol"}, "403": {"protocol"}}
 
 
 def clean(text: str) -> str:

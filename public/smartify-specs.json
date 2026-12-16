@@ -1108,9 +1108,11 @@
       "range": "TAC",
       "device_type": "Tactile Smart Switch",
       "protocol": "Zigbee 3.0",
+      "channels": "0 (no relay)",
       "gi_box": "2M or 2/3/4 Gang GI Metal Box",
       "installation": "Wall-mounted",
       "needs": "Zigbee coordinator or hub",
+      "limitations": "No relays. Does not switch electrical loads directly. Scene and automation control only.",
       "prerequisites": "Live and neutral at the box",
       "specs": {
         "Input Voltage": "110–240V AC 50/60Hz",
@@ -1122,7 +1124,6 @@
         "Working Humidity": "≤95% RH (non-condensing)"
       },
       "to_be_confirmed": [
-        "whether the buttons switch loads (catalogue says both 10A shared and no relay)",
         "finishes"
       ]
     },
