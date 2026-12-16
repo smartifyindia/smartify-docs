@@ -38,6 +38,9 @@ try {
   const index = await (await get('/llms.txt')).text();
   assert.match(index, /^# Smartify Docs/);
   assert.match(index, /llms-full.txt/);
+  assert.match(index, /smartify-specs.json/);
+  const specs = await (await get('/smartify-specs.json')).json();
+  assert.ok(specs.products.length > 50);
   assert.match(index, /https:\/\/docs.smartify.in\/docs\/products/);
   const full = await get('/llms-full.txt');
   assert.match(full.headers.get('content-type'), /text\/plain/);

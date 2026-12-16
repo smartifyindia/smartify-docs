@@ -3,15 +3,17 @@ title: "Specifications Reference"
 description: "Load ratings, wall boxes, sizes and power for every Smartify product range on one page, for estimating and installation."
 ---
 
-Key ratings for every current Smartify product, range by range. Values come from the Smartify product catalogue as of 8 December 2026. Planning limits for dimmers come from Smartify's [estimation rules](/docs/for-installers/estimation-rules).
+Key ratings for every current Smartify product, range by range. Values come from the Smartify product catalogue as of 17 December 2026. Planning limits for dimmers come from Smartify's [estimation rules](/docs/for-installers/estimation-rules).
 
-Values marked **To be confirmed** are being checked. Do not assume a value for them: ask Smartify support before you install or quote against them. Each product's own page has its full specification.
+Values marked **To be confirmed** are being checked. Do not assume a value for them: ask Smartify support before you install or quote against them. Each product's own page has its full specification, and common questions are answered in [Technical Answers](/docs/for-installers/technical-answers).
+
+The same data for tools and AI assistants, as one JSON file: [smartify-specs.json](https://docs.smartify.in/smartify-specs.json).
 
 <Callout type="warn">"Max switching" is the relay's rating. Plan loads at the "Recommended load" figure, and use an external contactor or SSR above it.</Callout>
 
 ## TAC tactile switches
 
-All mains-powered TAC switches: 110–240V AC 50/60Hz, plate 86 × 86 × 10.5 mm, bottom shell depth 28 mm, 86 mounting box deeper than 50 mm, 2M or 2/3/4-gang GI box, -10°C to +60°C.
+All mains-powered TAC switches: 110–240V AC 50/60Hz, live and neutral needed, plate 86 × 86 × 10.5 mm, bottom shell depth 28 mm, 86 mounting box deeper than 50 mm, 2M or 2/3/4-gang GI box, -10°C to +60°C.
 
 | Product | SKU | Buttons | Max switching | Recommended load |
 |---|---|---|---|---|
@@ -28,7 +30,7 @@ All mains-powered TAC switches: 110–240V AC 50/60Hz, plate 86 × 86 × 10.5 mm
 | TAC K | 712 | Rotary dial | No relay | Up to 3 lights or lighting groups |
 | TAC SS | 709 | 6 scene (battery) | No relay | Wireless, no wiring |
 
-- **TAC 6+:** needs live and neutral; a GI box at least 3 inches deep is recommended.
+- **TAC 6+:** a GI box at least 3 inches deep is recommended. When plates sit side by side, use a Schneider gang box (MM1102, MM1103 or MM1104) with the anodized aluminium gang frame.
 - **TAC K:** plate 86 × 86 × 25.4 mm (knob 16 mm).
 - **TAC SS:** 2 × CR2032, plate 86 × 86 × 12 mm, magnetic or portable mount. Battery life: To be confirmed.
 - **Finishes:** To be confirmed.
@@ -37,23 +39,24 @@ All mains-powered TAC switches: 110–240V AC 50/60Hz, plate 86 × 86 × 10.5 mm
 
 All TOQ panels: 100–250V AC, Zigbee 3.0, tempered glass capacitive touch, 10A relay per channel, recommended load up to 4A per channel, fan channels up to 120W per fan, integrated sockets 6A. Each button can be set to toggle or momentary. Dimming is through a Layer dimmer behind the panel.
 
-| Product | SKU | Channels | Socket / USB | GI box |
-|---|---|---|---|---|
-| TOQ 4T | 601 | 4 | None | 2M |
-| TOQ 4T+1S | 602 | 4 | 6A socket, USB-A + USB-C | 4M |
-| TOQ 8T | 603 | 8 | None | 4M |
-| TOQ 10T | 604 | 10 | None | 6/8M |
-| TOQ 8T+1F | 605 | 8 + 1 fan | None | 6/8M |
-| TOQ 4T+2F | 606 | 4 + 2 fan | None | 4M |
-| TOQ 8T+1S | 607 | 8 | 6A socket | 6/8M |
-| TOQ 4T+2F+1S | 608 | 4 + 2 fan | 6A socket | 6/8M |
-| TOQ 10T+3S | 609 | 10 | Three 6A sockets | 12M |
-| TOQ 6T+1F+1S | 611 | 6 + 1 fan | 6A socket | 6/8M |
-| TOQ 1S+USB | 612 | Not smart | 6A 5-pin socket, USB-A + USB-C (18W) | 2M |
+| Product | SKU | Channels | Socket / USB | GI box | Glass plate (W × H mm) | Furniture cut-out (W × H mm) |
+|---|---|---|---|---|---|---|
+| TOQ 4T | 601 | 4 | None | 2M | 96 × 96 | 54 × 56 |
+| TOQ 4T+1S | 602 | 4 | 6A socket, USB-A + USB-C | 4M | 150 × 96 | 112 × 56 |
+| TOQ 8T | 603 | 8 | None | 4M | 150 × 96 | 103 × 56 |
+| TOQ 10T | 604 | 10 | None | 6/8M | 252 × 96 | 155 × 56 |
+| TOQ 8T+1F | 605 | 8 + 1 fan | None | 6/8M | 252 × 96 | 155 × 56 |
+| TOQ 4T+2F | 606 | 4 + 2 fan | None | 4M | 150 × 96 | 103 × 56 |
+| TOQ 8T+1S | 607 | 8 | 6A socket | 6/8M | 252 × 96 | 180 × 56 |
+| TOQ 4T+2F+1S | 608 | 4 + 2 fan | 6A socket | 6/8M | 252 × 96 | 180 × 56 |
+| TOQ 10T+3S | 609 | 10 | Three 6A sockets | 12M | 234 × 157 | 180 × 130 |
+| TOQ 6T+1F+1S | 611 | 6 + 1 fan | 6A socket | 6/8M | 252 × 96 | 180 × 56 |
+| TOQ 1S+USB | 612 | Not smart | 6A 5-pin socket, USB-A + USB-C (18W) | 2M | 96 × 96 | 54 × 56 |
 
+- **Every TOQ panel** goes 37.1 mm behind the wall and stands 5–6 mm out from it. A standard GI box depth works.
 - **TOQ 6T+1F+1S:** load and fan ratings To be confirmed.
 - **TOQ 7T+1F (610)** is discontinued; use TOQ 8T+1F.
-- **Plate size, projection, depth behind the wall, minimum box depth and standby power:** To be confirmed for every TOQ panel.
+- **Standby power:** To be confirmed.
 - **Finish:** white or black glass, with silver, gold or black bezel.
 
 ## Layer retrofit modules
@@ -87,20 +90,22 @@ All Layer modules: Zigbee 3.0, IP20, install behind the switch or on DIN rail.
 | Convergia | 203 | Local automation server | LAN; Zigbee, Matter, KNX, DALI, Modbus, RS-485, IR, RF and more | Intel NUC-based appliance |
 
 - **Core Matter:** 90 × 90 × 22 mm.
+- **Core VRV:** 105.6 × 96.3 × 57.4 mm.
 - **Core DALI:** 110 × 53 × 65 mm, built-in DALI power supply (250 mA max), battery-backed clock.
 
 ## Lume LED controllers
 
 | Product | SKU | For | Output | Size (mm) |
 |---|---|---|---|---|
-| Lume CV RGB+ | 401 | RGB+CCT strips, 12V or 24V | 5 channels (R, G, B, CW, WW), PWM | To be confirmed |
-| Lume CV Dim | 402 | Single-colour strips | 8A at 12–36V DC (up to 288W); 4A at 48V DC (192W) | 95 × 37 × 20 |
-| Lume CC-CCT | 403 | Tunable-white fixtures | 2 channels (WW + CW), constant current | To be confirmed |
+| Lume CV RGB+ | 401 | RGB+CCT strips, 12V or 24V | 5 channels (R, G, B, CW, WW), PWM | 114 × 38 × 20 |
+| Lume CV Dim | 402 | Single-colour strips | 8A at 12–36V DC (up to 288W); 4A at 48V DC (192W) | 114 × 38 × 20 |
+| Lume CC-CCT | 403 | Tunable-white fixtures | 2 channels (WW + CW), constant current | See the 12W and 20W models |
 | Lume CC-CCT 12W | 404 | Tunable-white lights, 3–12W | 150–450 mA per channel (DIP), 100–240V AC input | 140 × 38 × 20.5 |
 | Lume CC-CCT 20W | 405 | Tunable-white lights, 12–20W | 300–1050 mA per channel (DIP), 100–240V AC input | 149 × 45 × 24 |
 
+- **Lume CV RGB+ and CV Dim:** the length includes the mounting ears. Both need a matching 12V or 24V DC power supply.
 - **Lume CC-CCT 12W and 20W** are Zigbee 3.0 and join Core LAN or Core Matter.
-- **Lume CV RGB+, CV Dim and CC-CCT (401–403):** radio, per-channel current and maximum strip length per unit To be confirmed.
+- **To be confirmed:** the radio for 401–403, and current per channel for Lume CV RGB+.
 
 ## Aware sensors
 
