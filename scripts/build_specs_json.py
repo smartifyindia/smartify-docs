@@ -52,6 +52,7 @@ TO_CONFIRM = {
     "102": ["maximum geyser kW and pump HP"],
     "706": ["maximum geyser kW and pump HP"],
     "804": ["size"],
+    "805": ["size"],
 }
 
 
