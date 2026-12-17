@@ -69,16 +69,16 @@ When more than 30% of the home's lighting is tunable white and the wiring is not
 
 Lume CC-CCT does not work with strips: strips are constant voltage. Lume CV controllers do not run from mains; they need a DC power supply that matches the strip (12V or 24V).
 
-### What length of strip can one Lume CV Dim run?
+### What length of strip can one Lume CV controller run?
 
-Divide the controller's power at the strip's voltage by the strip's watts per metre. Lume CV Dim carries 8A:
+Divide the controller's power at the strip's voltage by the strip's watts per metre. Lume CV Dim carries 8A. Lume CV RGB+ carries 3A on each of its 5 channels, so compare each colour channel on its own:
 
-| Strip voltage | Maximum power |
-|---|---|
-| 12V | 96W |
-| 24V | 192W |
+| Strip voltage | Lume CV Dim | Lume CV RGB+, per channel |
+|---|---|---|
+| 12V | 96W | 36W |
+| 24V | 192W | 72W |
 
-For example, a 24V strip at 14.4W per metre: 192 ÷ 14.4 = 13.3 m at the limit, so plan shorter. The power supply must cover the same load, and the strip maker's own maximum run length still applies.
+For example, a single-colour 24V strip at 14.4W per metre on Lume CV Dim: 192 ÷ 14.4 = 13.3 m at the limit, so plan shorter. The power supply must cover the same load, and the strip maker's own maximum run length still applies.
 
 ## Dimming
 
@@ -122,7 +122,7 @@ For a board with 5 to 8 circuits, use two switches whose load buttons add up, su
 
 ### What do I use for a geyser, heater or pump?
 
-Layer Relay 1 HL (40A) behind a conventional switch, or TAC HL (20A) as the switch itself. Use one per appliance, with correct cable sizing and circuit protection, installed by a qualified electrician. Do not connect these loads directly to Layer Relay 1, Layer Relay 2 or a TOQ channel.
+Layer Relay 1 HL (40A) behind a conventional switch, or TAC HL (20A) as the switch itself. The maximum geyser kW and pump HP for each are still to be confirmed, so ask Smartify support for large appliances. Use one per appliance, with correct cable sizing and circuit protection, installed by a qualified electrician. Do not connect these loads directly to Layer Relay 1, Layer Relay 2 or a TOQ channel.
 
 ## Boxes, plates and neutral
 
@@ -162,6 +162,10 @@ Each of these swaps needs a bigger box, so decide before the boxes go in:
 ### How many hubs does a home need?
 
 One Core LAN per 1,000 sq ft **on each floor**, rounded up, then add the floors. Three floors of 2,000 sq ft need 6. The same count applies to Core Matter, which is the choice for Apple Home or Matter.
+
+### How many devices can one hub take?
+
+Core LAN up to 300, Core Matter up to 128, and Core LAN (WiFi) up to 50. Still count hubs by area, because signal runs out before the device limit does in most homes.
 
 ### How is a hub powered?
 

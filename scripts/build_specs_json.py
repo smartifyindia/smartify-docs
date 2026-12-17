@@ -41,40 +41,22 @@ NAMES = {"206": "Core LAN (WiFi)"}
 
 # Known catalogue errors. None removes the value.
 CORRECTIONS = {
-    "201": {"recommended_load": None},
     "204": {"installation": "Indoor, wired to the VRF communication port (X, Y)"},
-    "403": {"recommended_load": "CCT constant-current LED lights"},
 }
 for _sku in ("701", "702", "703", "704", "705", "706", "707", "711", "712"):
     CORRECTIONS[_sku] = {"prerequisites": "Live and neutral at the box"}
 DROP_SPECS = {
-    "201": {"Max Connected Devices"},
-    "401": {"Wireless Protocol", "Compatibility"},
-    "403": {"Input Voltage", "Wireless Protocol", "Compatibility"},
-    "710": {"Communication Protocol"},
-    "711": {"Communication Protocol"},
+    "711": {"Communication Protocol"},  # TAC F is not smart
 }
 TO_CONFIRM = {
-    "102": ["size", "maximum geyser kW and pump HP"],
-    "201": ["number of devices (catalogue lists both 128 and 300)"],
-    "206": ["all specifications"],
-    "401": ["radio", "current per channel", "maximum strip length"],
-    "402": ["radio", "maximum strip length"],
-    "403": ["radio", "input voltage"],
-    "611": ["load per channel", "fan rating"],
+    "102": ["maximum geyser kW and pump HP"],
     "706": ["maximum geyser kW and pump HP"],
-    "709": ["battery life"],
-    "710": ["socket rating (6A in most fields, 16A in one)"],
-    "804": ["radio", "size"],
-    "805": ["radio", "size"],
+    "804": ["size"],
 }
-TAC_FINISH = "finishes"
-DROP_FOR_CONFIRM = {"401": {"protocol"}, "402": {"protocol"}, "403": {"protocol"}}
 
 
 def clean(text: str) -> str:
     text = text.split("\nWhy plug-in")[0]  # sales note, not a specification
-    text = re.sub(r"\s*Materials: PP or AG glass\. Colours: [^.]*\.", "", text)
     return text.strip()
 
 
@@ -85,7 +67,7 @@ def product(p: dict) -> dict:
         return out | {"discontinued": True, "use_instead": "605 TOQ 8T+1F"}
     for source, key in FIELDS.items():
         value = clean(str(p.get(source) or ""))
-        if value and key not in DROP_FOR_CONFIRM.get(sku, ()):
+        if value:
             out[key] = value
     for key, value in CORRECTIONS.get(sku, {}).items():
         out.pop(key, None) if value is None else out.__setitem__(key, value)
@@ -100,9 +82,8 @@ def product(p: dict) -> dict:
         out["specs"] = specs
     if sku in INSTALLER_NOTES:
         out["installer_notes"] = p["Technical Description (Installer)"].strip()
-    confirm = TO_CONFIRM.get(sku, []) + ([TAC_FINISH] if sku[0] == "7" else [])
-    if confirm:
-        out["to_be_confirmed"] = confirm
+    if sku in TO_CONFIRM:
+        out["to_be_confirmed"] = TO_CONFIRM[sku]
     return out
 
 

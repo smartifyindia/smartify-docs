@@ -53,11 +53,11 @@
         "Operating Temperature": "-10°C to +40°C",
         "Channels": "1",
         "Recommended Load": "High-power appliances and heavy electrical loads",
+        "Dimensions": "52 × 47 × 18 mm",
         "Installation": "Flush box or DIN rail",
         "Compatibility": "Home Assistant (native), Matter & Apple HomeKit (via hub)"
       },
       "to_be_confirmed": [
-        "size",
         "maximum geyser kW and pump HP"
       ]
     },
@@ -192,20 +192,19 @@
       "range": "Core",
       "device_type": "Zigbee Coordinator / Gateway",
       "protocol": "Zigbee 3.0",
+      "recommended_load": "Up to 300 Zigbee devices",
       "installation": "Indoor, fixed wired LAN connection",
       "prerequisites": "Internet: LAN cable required\nPower (Method 1): 6A socket near the hub for 5V/2A adaptor\nPower (Method 2, PoE): PoE converter (converts PoE to USB-C/Micro-USB), supplies both power and LAN",
       "needs": "Wired Ethernet router connection",
       "limitations": "Does not control electrical loads. Requires stable LAN connection for operation.",
       "specs": {
         "Wireless Connection": "Zigbee",
+        "Max Connected Devices": "300 (wired)",
         "Working Temperature": "-10°C to +55°C",
         "Power Input": "USB-C 5V 2A",
         "Connectivity": "RJ45 Ethernet",
         "Working Humidity": "10%–90% RH (non-condensing)"
-      },
-      "to_be_confirmed": [
-        "number of devices (catalogue lists both 128 and 300)"
-      ]
+      }
     },
     {
       "sku": "202",
@@ -295,9 +294,18 @@
       "sku": "206",
       "name": "Core LAN (WiFi)",
       "range": "Core",
-      "to_be_confirmed": [
-        "all specifications"
-      ]
+      "device_type": "Zigbee Coordinator / Gateway",
+      "protocol": "Zigbee 3.0",
+      "recommended_load": "Up to 50 Zigbee devices",
+      "installation": "Indoor, LAN cable or 2.4 GHz Wi-Fi connection",
+      "needs": "Router connection by LAN cable or 2.4 GHz Wi-Fi",
+      "limitations": "Up to 50 Zigbee devices. Does not control electrical loads. Requires a stable network connection for operation.",
+      "specs": {
+        "Wireless Connection": "Zigbee",
+        "Max Connected Devices": "50",
+        "Connectivity": "RJ45 Ethernet, Wi-Fi 2.4GHz",
+        "Power Input": "USB-C 5V 2A"
+      }
     },
     {
       "sku": "301",
@@ -389,35 +397,40 @@
       "name": "Lume CV RGB+",
       "range": "Lume",
       "device_type": "Constant Voltage LED Controller",
+      "protocol": "Zigbee",
       "channels": "5 (R, G, B, CW, WW)",
-      "recommended_load": "RGB+CCT CV LED strips (12V or 24V)",
+      "max_switching": "3A per channel; 36W @ 12V / 72W @ 24V per channel (5 channels)",
+      "recommended_load": "RGB+CCT CV LED strips (12V or 24V), up to 36W per channel at 12V or 72W per channel at 24V",
       "installation": "Indoor panel or concealed installation",
-      "needs": "Compatible CV DC power supply (12V or 24V) required",
+      "needs": "Zigbee hub (Core LAN or Core Matter). Compatible CV DC power supply (12V or 24V) required",
       "limitations": "Requires appropriate CV DC power supply. Does not power LEDs from mains directly.",
       "specs": {
-        "Input Voltage": "12–48VDC",
+        "Input Voltage": "12–24VDC",
+        "Input Current": "15.5A max",
+        "Output Voltage": "12–24VDC (same as supply)",
         "Output Channels": "5 (R, G, B, CW, WW)",
-        "Recommended Load": "RGB+CCT CV LED strips (12V or 24V)",
+        "Output Current": "3A per channel",
+        "Output Power": "36–72W per channel (36W @ 12V, 72W @ 24V)",
         "Output Type": "Constant Voltage (PWM)",
+        "PWM Frequency": "2kHz",
+        "Recommended Load": "RGB+CCT CV LED strips (12V or 24V)",
+        "Wireless Protocol": "Zigbee",
         "Installation": "Indoor panel or concealed installation",
+        "Compatibility": "Compatible smart lighting ecosystems",
         "Dimensions": "114 × 38 × 20 mm (length includes mounting ears)"
-      },
-      "to_be_confirmed": [
-        "radio",
-        "current per channel",
-        "maximum strip length"
-      ]
+      }
     },
     {
       "sku": "402",
       "name": "Lume CV Dim",
       "range": "Lume",
       "device_type": "Constant Voltage LED Dimmer Controller",
+      "protocol": "Zigbee",
       "channels": "1",
       "max_switching": "8A @ 12–36VDC / 4A @ 48VDC",
       "recommended_load": "Up to 288W @ 12–36VDC / 192W @ 48VDC",
       "installation": "Indoor panel or concealed installation",
-      "needs": "Compatible CV DC power supply (12V or 24V) required",
+      "needs": "Zigbee hub (Core LAN or Core Matter). Compatible CV DC power supply (12V or 24V) required",
       "limitations": "Requires appropriate CV DC power supply. Single-color only. Does not power LEDs from mains directly.",
       "specs": {
         "Input Voltage": "12–48VDC",
@@ -425,33 +438,29 @@
         "Output Power": "96–288W @ 12–36VDC, 192W @ 48VDC",
         "Output Type": "Constant Voltage",
         "Dimensions": "114 × 38 × 20 mm (length includes mounting ears)"
-      },
-      "to_be_confirmed": [
-        "radio",
-        "maximum strip length"
-      ]
+      }
     },
     {
       "sku": "403",
       "name": "Lume CC-CCT",
       "range": "Lume",
       "device_type": "Constant Current LED Controller",
+      "protocol": "Zigbee",
       "channels": "2 (WW + CW)",
-      "recommended_load": "CCT constant-current LED lights",
+      "recommended_load": "CCT constant current LED loads",
       "installation": "Indoor panel or fixture-integrated",
       "needs": "Zigbee hub (Core LAN or Core Matter). Connects directly to a compatible CCT (tunable-white) light fixture; no separate power supply needed.",
       "limitations": "Not compatible with constant voltage LED strips. Constant current loads only.",
       "specs": {
+        "Input Voltage": "230V AC mains",
         "Output Channels": "2 (WW + CW)",
         "Recommended Load": "CCT constant current LED loads",
         "Output Type": "Constant Current",
+        "Wireless Protocol": "Zigbee",
         "Installation": "Indoor panel or fixture-integrated",
+        "Compatibility": "Compatible smart lighting ecosystems",
         "Dimensions": "12W variant 140 × 38 × 20.5 mm; 20W variant 149 × 45 × 24 mm"
-      },
-      "to_be_confirmed": [
-        "radio",
-        "input voltage"
-      ]
+      }
     },
     {
       "sku": "404",
@@ -962,6 +971,8 @@
       "device_type": "Capacitive Touch Control Panel with Fan and Socket",
       "protocol": "Zigbee 3.0",
       "channels": "6 + 1 fan",
+      "max_switching": "10A per button channel",
+      "recommended_load": "Up to 4A per button channel; fan up to 120W",
       "gi_box": "6/8M",
       "plate_size_mm": "252 x 96",
       "furniture_cutout_mm": "180 x 56",
@@ -970,10 +981,7 @@
       "min_box_depth": "Standard GI box depth",
       "installation": "Wall-mounted",
       "needs": "Zigbee coordinator or hub",
-      "to_be_confirmed": [
-        "load per channel",
-        "fan rating"
-      ]
+      "limitations": "For loads above 4A on button channels use external SSR or contactor. Socket rated 6A."
     },
     {
       "sku": "612",
@@ -1006,7 +1014,7 @@
       "gi_box": "2M or 2/3/4 Gang GI Metal Box",
       "installation": "Wall-mounted",
       "needs": "Zigbee coordinator or hub",
-      "limitations": "For loads above 4A use external SSR or contactor.",
+      "limitations": "For loads above 4A use external SSR or contactor. Materials: PP or AG glass. Colours: White, Grey, Gold.",
       "prerequisites": "Live and neutral at the box",
       "specs": {
         "Input Voltage": "110–240V AC 50/60Hz",
@@ -1016,10 +1024,7 @@
         "Installation": "86 mounting box (depth >50mm)",
         "Working Temperature": "-10°C to +60°C",
         "Working Humidity": "≤95% RH (non-condensing)"
-      },
-      "to_be_confirmed": [
-        "finishes"
-      ]
+      }
     },
     {
       "sku": "702",
@@ -1033,7 +1038,7 @@
       "gi_box": "2M or 2/3/4 Gang GI Metal Box",
       "installation": "Wall-mounted",
       "needs": "Zigbee coordinator or hub",
-      "limitations": "10A total shared capacity. For loads above 4A use external SSR or contactor.",
+      "limitations": "10A total shared capacity. For loads above 4A use external SSR or contactor. Materials: PP or AG glass. Colours: White, Grey, Gold.",
       "prerequisites": "Live and neutral at the box",
       "specs": {
         "Input Voltage": "110–240V AC 50/60Hz",
@@ -1043,10 +1048,7 @@
         "Installation": "86 mounting box (depth >50mm)",
         "Working Temperature": "-10°C to +60°C",
         "Working Humidity": "≤95% RH (non-condensing)"
-      },
-      "to_be_confirmed": [
-        "finishes"
-      ]
+      }
     },
     {
       "sku": "703",
@@ -1060,7 +1062,7 @@
       "gi_box": "2M or 2/3/4 Gang GI Metal Box",
       "installation": "Wall-mounted",
       "needs": "Zigbee coordinator or hub",
-      "limitations": "10A total shared. For loads above 3A use external SSR or contactor.",
+      "limitations": "10A total shared. For loads above 3A use external SSR or contactor. Materials: PP or AG glass. Colours: White, Grey, Gold.",
       "prerequisites": "Live and neutral at the box",
       "specs": {
         "Input Voltage": "110–240V AC 50/60Hz",
@@ -1070,10 +1072,7 @@
         "Installation": "86 mounting box (depth >50mm)",
         "Working Temperature": "-10°C to +60°C",
         "Working Humidity": "≤95% RH (non-condensing)"
-      },
-      "to_be_confirmed": [
-        "finishes"
-      ]
+      }
     },
     {
       "sku": "704",
@@ -1087,7 +1086,7 @@
       "gi_box": "2M or 2/3/4 Gang GI Metal Box",
       "installation": "Wall-mounted",
       "needs": "Zigbee coordinator or hub",
-      "limitations": "10A total shared. For loads above 2A use external SSR or contactor.",
+      "limitations": "10A total shared. For loads above 2A use external SSR or contactor. Materials: PP or AG glass. Colours: White, Grey, Gold.",
       "prerequisites": "Live and neutral at the box",
       "specs": {
         "Input Voltage": "110–240V AC 50/60Hz",
@@ -1097,10 +1096,7 @@
         "Installation": "86 mounting box (depth >50mm)",
         "Working Temperature": "-10°C to +60°C",
         "Working Humidity": "≤95% RH (non-condensing)"
-      },
-      "to_be_confirmed": [
-        "finishes"
-      ]
+      }
     },
     {
       "sku": "705",
@@ -1122,10 +1118,7 @@
         "Installation": "86 mounting box (depth >50mm)",
         "Working Temperature": "-10°C to +60°C",
         "Working Humidity": "≤95% RH (non-condensing)"
-      },
-      "to_be_confirmed": [
-        "finishes"
-      ]
+      }
     },
     {
       "sku": "706",
@@ -1139,7 +1132,7 @@
       "gi_box": "2M or 2/3/4 Gang GI Metal Box",
       "installation": "Wall-mounted",
       "needs": "Zigbee coordinator or hub",
-      "limitations": "Heavy load installation. Qualified installation required.",
+      "limitations": "Heavy load installation. Qualified installation required. Materials: PP or AG glass. Colours: White, Grey, Gold.",
       "prerequisites": "Live and neutral at the box",
       "specs": {
         "Input Voltage": "110–240V AC 50/60Hz",
@@ -1151,8 +1144,7 @@
         "Working Humidity": "≤95% RH (non-condensing)"
       },
       "to_be_confirmed": [
-        "maximum geyser kW and pump HP",
-        "finishes"
+        "maximum geyser kW and pump HP"
       ]
     },
     {
@@ -1167,7 +1159,7 @@
       "gi_box": "2M or 2/3/4 Gang GI Metal Box",
       "installation": "Wall-mounted",
       "needs": "Zigbee coordinator or hub",
-      "limitations": "AC motor loads only. Not suitable for use as a standard lighting switch.",
+      "limitations": "AC motor loads only. Not suitable for use as a standard lighting switch. Materials: PP or AG glass. Colours: White, Grey, Gold.",
       "prerequisites": "Live and neutral at the box",
       "specs": {
         "Input Voltage": "110–240V AC 50/60Hz",
@@ -1177,10 +1169,7 @@
         "Installation": "86 mounting box (depth >50mm)",
         "Working Temperature": "-10°C to +60°C",
         "Working Humidity": "≤95% RH (non-condensing)"
-      },
-      "to_be_confirmed": [
-        "finishes"
-      ]
+      }
     },
     {
       "sku": "708",
@@ -1195,7 +1184,7 @@
       "installation": "Wall-mounted",
       "prerequisites": "Wiring: Live and Neutral wire required\nGI Box (individual): 2M GI Metal Box, one per unit\nGI Box (adjacent): Schneider Electric gang box required. MM1102 (2 gang), MM1103 (3 gang), MM1104 (4 gang), plus Anodized Aluminium gang frame\nLoad capacity: 4 load buttons up to 2A each, plus 2 scene buttons (no load)\nDepth: Minimum 3 inches GI box depth recommended\nLoad exception: If any load exceeds 2A, contactor/SSR required",
       "needs": "Zigbee coordinator or hub",
-      "limitations": "10A total shared across load buttons. Scene buttons have no relay. For loads above 2A use external SSR.",
+      "limitations": "10A total shared across load buttons. Scene buttons have no relay. For loads above 2A use external SSR. Materials: PP or AG glass. Colours: White, Grey, Gold.",
       "specs": {
         "Input Voltage": "110–240V AC 50/60Hz",
         "Communication Protocol": "Zigbee",
@@ -1204,10 +1193,7 @@
         "Installation": "86 mounting box (depth >50mm)",
         "Working Temperature": "-10°C to +60°C",
         "Working Humidity": "≤95% RH (non-condensing)"
-      },
-      "to_be_confirmed": [
-        "finishes"
-      ]
+      }
     },
     {
       "sku": "709",
@@ -1219,19 +1205,16 @@
       "gi_box": "2M or 2/3/4 Gang GI Metal Box",
       "installation": "Wall-mounted or surface-mounted (wireless, no wiring required)",
       "needs": "Zigbee coordinator or hub",
-      "limitations": "No relay. Battery-powered scene control only. Does not switch electrical loads.",
+      "limitations": "No relay. Battery-powered scene control only. Does not switch electrical loads. Materials: PP or AG glass. Colours: White, Grey, Gold.",
       "specs": {
         "Input": "3V (2 × CR2032 batteries)",
+        "Battery Life": "About 2 years",
         "Communication Protocol": "Zigbee",
         "Product Size": "86 × 86 × 12 mm",
         "Installation": "Magnetic / Portable",
         "Working Temperature": "-10°C to +60°C",
         "Working Humidity": "≤95% RH (non-condensing)"
-      },
-      "to_be_confirmed": [
-        "battery life",
-        "finishes"
-      ]
+      }
     },
     {
       "sku": "710",
@@ -1244,7 +1227,7 @@
       "gi_box": "2M or 2/3/4 Gang GI Metal Box",
       "installation": "Wall-mounted modular",
       "needs": "TAC load channel or compatible retrofit relay for smart control",
-      "limitations": "Not a smart socket by itself. Smart control requires a TAC load channel or compatible retrofit relay module.",
+      "limitations": "Not a smart socket by itself. Smart control requires a TAC load channel or compatible retrofit relay module. Materials: PP or AG glass. Colours: White, Grey, Gold.",
       "specs": {
         "Type": "Non-smart 3-pin Universal Socket with Switch",
         "Input Voltage": "110–240V AC 50/60Hz",
@@ -1253,11 +1236,7 @@
         "Installation": "86 mounting box (depth >50mm)",
         "Working Temperature": "-10°C to +60°C",
         "Working Humidity": "≤95% RH (non-condensing)"
-      },
-      "to_be_confirmed": [
-        "socket rating (6A in most fields, 16A in one)",
-        "finishes"
-      ]
+      }
     },
     {
       "sku": "711",
@@ -1270,7 +1249,7 @@
       "recommended_load": "Ceiling fans up to 150W",
       "gi_box": "2M or 2/3/4 Gang GI Metal Box",
       "installation": "Wall-mounted",
-      "limitations": "For ceiling fans within rated load capacity (150W) only.",
+      "limitations": "For ceiling fans within rated load capacity (150W) only. Materials: PP or AG glass. Colours: White, Grey, Gold.",
       "prerequisites": "Live and neutral at the box",
       "specs": {
         "Input Voltage": "110–240V AC 50/60Hz",
@@ -1279,10 +1258,7 @@
         "Installation": "86 mounting box (depth >50mm)",
         "Working Temperature": "-10°C to +60°C",
         "Working Humidity": "≤95% RH (non-condensing)"
-      },
-      "to_be_confirmed": [
-        "finishes"
-      ]
+      }
     },
     {
       "sku": "712",
@@ -1304,10 +1280,7 @@
         "Installation": "86 mounting box (depth >50mm)",
         "Working Temperature": "-10°C to +60°C",
         "Working Humidity": "≤95% RH (non-condensing)"
-      },
-      "to_be_confirmed": [
-        "finishes"
-      ]
+      }
     },
     {
       "sku": "801",
@@ -1377,11 +1350,11 @@
       "name": "Interface 3.5",
       "range": "Interface",
       "device_type": "Touchscreen",
+      "protocol": "Wi-Fi",
       "gi_box": "2M",
       "installation": "Wall-mounted",
       "prerequisites": "GI box: 2M size required\nWiring: Live and Neutral wire required\nNetwork: Strong Wi-Fi required for proper function",
       "to_be_confirmed": [
-        "radio",
         "size"
       ]
     },
@@ -1390,13 +1363,15 @@
       "name": "Interface 10A",
       "range": "Interface",
       "device_type": "Touchscreen",
+      "protocol": "LAN (PoE) + Wi-Fi",
       "gi_box": "2M",
       "installation": "Wall-mounted",
       "prerequisites": "GI box: 2M size required\nPower (Method 1, AC Adaptor): 220V to 12V/2A adaptor. Requires Live and Neutral wire. GI box depth minimum 3 inches to accommodate converter. Connect separately via Wi-Fi for network\nPower (Method 2, PoE, preferred): PoE supplies both power and internet. No extra GI box depth required\nNetwork (Method 1 only): Wi-Fi required if using AC adaptor method",
-      "to_be_confirmed": [
-        "radio",
-        "size"
-      ]
+      "specs": {
+        "Connectivity": "LAN (PoE), Wi-Fi",
+        "Size (without base)": "259 × 161 × 13 mm",
+        "Size (with base)": "259 × 161 × 37 mm"
+      }
     }
   ]
 }

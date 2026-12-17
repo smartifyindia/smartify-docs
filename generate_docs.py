@@ -1008,7 +1008,7 @@ title: "Gateway Selection"
 description: "Which Smartify gateway to specify for each installation type — standard, HomeKit, HVAC, commercial DALI, and on-premise."
 ---
 
-Every Smartify installation requires at least one gateway. All gateways act as Zigbee coordinators and support up to **128 Zigbee devices** per gateway.
+Every Smartify installation requires at least one gateway. Core LAN supports up to **300 Zigbee devices**, Core Matter up to **128**, and Core LAN (WiFi) up to **50**.
 
 ## Choosing the Right Gateway
 
@@ -1016,7 +1016,7 @@ Every Smartify installation requires at least one gateway. All gateways act as Z
 |---|---|
 | Standard home automation (Home Assistant / Alexa / Google) | Core LAN |
 | Apple HomeKit integration | Core Matter |
-| Large home (&gt;128 devices) | Multiple Zigbee Gateways (Wired) |
+| Large home (more devices than one gateway supports) | Multiple Core LAN |
 | VRV / VRF HVAC control | Core VRV |
 | KNX + Zigbee + local on-premise | Convergia |
 | Commercial DALI lighting | Core DALI |
@@ -1027,15 +1027,16 @@ Every Smartify installation requires at least one gateway. All gateways act as Z
 
 The standard coordinator for most residential installations.
 
-- Connects via **Ethernet or 2.4GHz WiFi** (5GHz not supported)
+- Connects via **Ethernet**. The Core LAN (WiFi) model can also use **2.4GHz WiFi** (5GHz not supported)
 - Supports **ZHA** (Zigbee Home Automation) and **Zigbee2MQTT**
-- Capacity: 128 Zigbee devices
+- Capacity: 300 Zigbee devices (Core LAN (WiFi): 50)
 - Integrates with Home Assistant, Amazon Alexa, Google Home
 
 ### Core Matter
 
 Same as the Wired gateway plus Matter bridge — exposes Zigbee devices natively to **Apple HomeKit**, Google Home (Matter), and Amazon Alexa (Matter).
 
+- Capacity: 128 devices
 - Requires iOS 16+ / HomePod mini or Apple TV 4K as Matter controller
 - All Zigbee devices appear as native HomeKit accessories
 
@@ -1062,7 +1063,7 @@ For **commercial lighting** with DALI ballasts and drivers.
 - Controls DALI-addressed fixtures individually or in groups
 - Use in offices, retail, hospitality where DALI infrastructure already exists
 
-## Scaling Beyond 128 Devices
+## Scaling Beyond One Gateway
 
 Add a second (or third) gateway on the same Zigbee channel with different PAN IDs. In Home Assistant, each gateway is a separate ZHA/Z2M integration instance.
 

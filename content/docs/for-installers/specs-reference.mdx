@@ -33,8 +33,8 @@ All mains-powered TAC switches: 110–240V AC 50/60Hz, live and neutral needed, 
 - **TAC 6 and TAC 6+ are different:** TAC 6 has no relay and cannot switch a light or fan. TAC 6+ switches 4 loads.
 - **TAC 6+:** a GI box at least 3 inches deep is recommended. When plates sit side by side, use a Schneider gang box (MM1102, MM1103 or MM1104) with the anodized aluminium gang frame.
 - **TAC K:** plate 86 × 86 × 25.4 mm (knob 16 mm).
-- **TAC SS:** 2 × CR2032, plate 86 × 86 × 12 mm, magnetic or portable mount. Battery life: To be confirmed.
-- **Finishes:** To be confirmed.
+- **TAC SS:** 2 × CR2032, plate 86 × 86 × 12 mm, magnetic or portable mount. Batteries last about 2 years.
+- **Finishes:** White, Grey and Gold, in PP or anti-glare glass.
 
 ## TOQ touch panels
 
@@ -55,7 +55,6 @@ All TOQ panels: 100–250V AC, Zigbee 3.0, tempered glass capacitive touch, 10A 
 | TOQ 1S+USB | 612 | Not smart | 6A 5-pin socket, USB-A + USB-C (18W) | 2M | 96 × 96 | 54 × 56 |
 
 - **Every TOQ panel** goes 37.1 mm behind the wall and stands 5–6 mm out from it. A standard GI box depth works.
-- **TOQ 6T+1F+1S:** load and fan ratings To be confirmed.
 - **TOQ 7T+1F (610)** is discontinued; use TOQ 8T+1F.
 - **Standby power:** To be confirmed.
 - **Finish:** white or black glass, with silver, gold or black bezel.
@@ -67,7 +66,7 @@ All Layer modules: Zigbee 3.0, IP20, install behind the switch or on DIN rail.
 | Product | SKU | Channels | Max switching | Recommended load | Size (mm) |
 |---|---|---|---|---|---|
 | Layer Relay 1 | 101 | 1 | 10A | Up to 4A | 52 × 47 × 18 |
-| Layer Relay 1 HL | 102 | 1 | 40A | Geysers, pumps, heavy appliances | To be confirmed |
+| Layer Relay 1 HL | 102 | 1 | 40A | Geysers, pumps, heavy appliances | 52 × 47 × 18 |
 | Layer Relay 2 | 103 | 2 | 5A per channel (10A total) | Up to 4A per channel | 40 × 40 × 18 |
 | Layer Dimmer 1 | 104 | 1 | 200W | Plan up to 175W | 40 × 40 × 18 |
 | Layer Dimmer 2 | 105 | 2 | 100W per channel (200W total) | Plan up to 75W per channel | 40 × 40 × 18 |
@@ -76,15 +75,15 @@ All Layer modules: Zigbee 3.0, IP20, install behind the switch or on DIN rail.
 
 - **Relays above the recommended load** need a contactor or SSR; the GI box depth then goes up to 3 inches.
 - **Dimmers:** dimmable fixtures or drivers only, phase-cut, leading or trailing edge.
-- **Layer Relay 1 HL:** proper cable sizing and circuit protection are mandatory; qualified installation only.
+- **Layer Relay 1 HL:** proper cable sizing and circuit protection are mandatory; qualified installation only. Maximum geyser kW and pump HP: To be confirmed.
 - **Minimum back-box depth behind the switch:** To be confirmed.
 
 ## Core gateways
 
 | Product | SKU | Devices | Connection | Power |
 |---|---|---|---|---|
-| Core LAN | 201 | To be confirmed | Ethernet (RJ45) | USB-C 5V 2A, or PoE through a converter |
-| Core LAN (WiFi) | 206 | To be confirmed | To be confirmed | To be confirmed |
+| Core LAN | 201 | Up to 300 | Ethernet (RJ45) | USB-C 5V 2A, or PoE through a converter |
+| Core LAN (WiFi) | 206 | Up to 50 | Ethernet (RJ45) or Wi-Fi 2.4 GHz | USB-C 5V 2A |
 | Core Matter | 202 | Up to 128 | Ethernet; Zigbee and Thread | USB-C 5V 1A, or PoE through a converter |
 | Core DALI | 205 | Up to 64 DALI devices (DT6, DT8) | Ethernet (RJ45); 1 DALI bus | 24V DC, DIN rail |
 | Core VRV | 204 | VRV/VRF system | VRF X/Y port | External adapter; do not connect 230V directly |
@@ -98,15 +97,15 @@ All Layer modules: Zigbee 3.0, IP20, install behind the switch or on DIN rail.
 
 | Product | SKU | For | Output | Size (mm) |
 |---|---|---|---|---|
-| Lume CV RGB+ | 401 | RGB+CCT strips, 12V or 24V | 5 channels (R, G, B, CW, WW), PWM | 114 × 38 × 20 |
+| Lume CV RGB+ | 401 | RGB+CCT strips, 12V or 24V | 5 channels (R, G, B, CW, WW), 3A each: 36W per channel at 12V, 72W at 24V | 114 × 38 × 20 |
 | Lume CV Dim | 402 | Single-colour strips | 8A at 12–36V DC (up to 288W); 4A at 48V DC (192W) | 114 × 38 × 20 |
-| Lume CC-CCT | 403 | Tunable-white fixtures | 2 channels (WW + CW), constant current | See the 12W and 20W models |
+| Lume CC-CCT | 403 | Tunable-white fixtures | 2 channels (WW + CW), constant current, 230V AC mains input | See the 12W and 20W models |
 | Lume CC-CCT 12W | 404 | Tunable-white lights, 3–12W | 150–450 mA per channel (DIP), 100–240V AC input | 140 × 38 × 20.5 |
 | Lume CC-CCT 20W | 405 | Tunable-white lights, 12–20W | 300–1050 mA per channel (DIP), 100–240V AC input | 149 × 45 × 24 |
 
 - **Lume CV RGB+ and CV Dim:** the length includes the mounting ears. Both need a matching 12V or 24V DC power supply.
-- **Lume CC-CCT 12W and 20W** are Zigbee 3.0 and join Core LAN or Core Matter.
-- **To be confirmed:** the radio for 401–403, and current per channel for Lume CV RGB+.
+- **Lume CV RGB+:** maximum input current 15.5A.
+- **All Lume controllers** are Zigbee and join Core LAN or Core Matter.
 
 ## Aware sensors
 
@@ -135,8 +134,8 @@ IR needs line of sight to the devices it controls.
 |---|---|---|---|---|
 | Interface 4 | 801 | Wi-Fi + Zigbee (built-in gateway) | 2M GI box, live and neutral | 86 × 86 × 36.2 with base |
 | Interface 10 | 802 | Wi-Fi + Zigbee + Bluetooth | 2M GI box, live and neutral; LAN preferred | 259 × 161 × 37 with base |
-| Interface 10A | 805 | To be confirmed | 2M GI box; PoE preferred | To be confirmed |
-| Interface 3.5 | 804 | To be confirmed | 2M GI box, live and neutral | To be confirmed |
+| Interface 10A | 805 | LAN (PoE) + Wi-Fi | 2M GI box; PoE preferred | 259 × 161 × 37 with base |
+| Interface 3.5 | 804 | Wi-Fi | 2M GI box, live and neutral | To be confirmed |
 | Interface Scene | 803 | Zigbee (CR2430 battery) | Adhesive or portable | 86 × 86 × 13 |
 
 - **Interface 10A on a 230V adapter** needs live and neutral and a GI box at least 3 inches deep for the converter; on PoE no extra depth is needed.
