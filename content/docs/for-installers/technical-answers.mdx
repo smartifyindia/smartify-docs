@@ -1,0 +1,211 @@
+---
+title: "Technical Answers"
+description: "Worked answers to common technical questions: LED drivers, strip length, dimmers, heavy loads, TOQ box sizes, hubs, IR and curtains."
+---
+
+Answers to the technical questions that come up most on site and while quoting. Ratings come from the [Specifications Reference](/docs/for-installers/specs-reference), and counting rules from the [Estimation Rules](/docs/for-installers/estimation-rules). If a value is marked **To be confirmed** there, ask Smartify support instead of assuming one.
+
+## Tunable-white lights and drivers
+
+### How many panel lights can one Lume CC-CCT run?
+
+**One.** Use one Lume CC-CCT per tunable-white panel light or downlight.
+
+Lume CC-CCT is a constant-current driver, so lights cannot be wired in parallel on it. Lights in series work only if they all need the same current and their combined voltage stays inside the driver's range, which typical CCT panel lights do not.
+
+Choose the model by the light's wattage:
+
+| Light | Use |
+|---|---|
+| 3–12W | Lume CC-CCT 12W (SKU 404) |
+| 12–20W | Lume CC-CCT 20W (SKU 405) |
+
+A 15W panel light needs the 20W model. With many CCT lights on one circuit, Core DALI is usually the better fit.
+
+### How do I set the current on a Lume CC-CCT?
+
+Set the DIP switch to the light's rated current **before switching on**. Then check that the light's voltage falls inside the range for that setting, because the range gets narrower as the current goes up.
+
+**Lume CC-CCT 12W (404)**
+
+| Current per channel | Output voltage |
+|---|---|
+| 150 or 250 mA | 10–42V |
+| 350 mA | 10–34V |
+| 450 mA | 10–27V |
+
+**Lume CC-CCT 20W (405)**
+
+| Current per channel | Output voltage |
+|---|---|
+| 300, 350, 400 or 450 mA | 10–45V |
+| 500 mA | 10–40V |
+| 550 mA | 10–36V |
+| 600 mA | 10–33V |
+| 650 mA | 10–31V |
+| 700 mA | 10–29V |
+| 750 mA | 10–27V |
+| 800 mA | 10–25V |
+| 850 mA | 10–24V |
+| 900 mA | 10–22V |
+| 950 mA | 10–21V |
+| 1000 mA | 10–20V |
+| 1050 mA | 10–19V |
+
+Wiring: mains to L and N; the light to LED+ (common), WW- and CW-. Both models are for indoor use only (IP20).
+
+### When should I use Core DALI instead?
+
+When more than 30% of the home's lighting is tunable white and the wiring is not done yet. One Core DALI runs up to 64 DALI devices (DT6 and DT8) over one DALI bus. The lights need DALI drivers; for tunable white, DT8. If the wiring is already done, use one Lume CC-CCT per CCT circuit.
+
+## LED strips
+
+### Which controller does a strip need?
+
+| Strip | Use |
+|---|---|
+| Colour or tunable white, including RGB+CCT | Lume CV RGB+ |
+| Single colour, dimming only | Lume CV Dim, or Layer Dimmer Analog with a 0–10V driver |
+
+Lume CC-CCT does not work with strips: strips are constant voltage. Lume CV controllers do not run from mains; they need a DC power supply that matches the strip (12V or 24V).
+
+### What length of strip can one Lume CV controller run?
+
+Divide the controller's power at the strip's voltage by the strip's watts per metre. Lume CV Dim carries 8A. Lume CV RGB+ carries 3A on each of its 5 channels, so compare each colour channel on its own:
+
+| Strip voltage | Lume CV Dim | Lume CV RGB+, per channel |
+|---|---|---|
+| 12V | 96W | 36W |
+| 24V | 192W | 72W |
+
+For example, a single-colour 24V strip at 14.4W per metre on Lume CV Dim: 192 ÷ 14.4 = 13.3 m at the limit, so plan shorter. The power supply must cover the same load, and the strip maker's own maximum run length still applies.
+
+## Dimming
+
+### Which Layer dimmer, and how much load?
+
+| Load on the circuit | Use |
+|---|---|
+| Up to 75W | One channel of Layer Dimmer 2 |
+| 75–175W | Layer Dimmer 1 |
+| Above 175W | Split the circuit |
+
+These are planning limits. The ratings are higher (100W per channel and 200W), but do not give the ratings to a lighting vendor as the limit.
+
+### What drivers work with Layer Dimmer 1 and 2?
+
+Phase-cut dimmable drivers and fixtures, leading or trailing edge. They do not work with non-dimmable drivers or 0–10V drivers, and cannot be used as a plain on/off relay. For 0–10V drivers use Layer Dimmer Analog, which sends only the control signal and does not switch the mains.
+
+### Can TOQ and TAC dim?
+
+Through a Layer dimmer behind the panel. Ten dimmable circuits on TOQ are 1 × TOQ 10T plus 5 × Layer Dimmer 2.
+
+## Relays and heavy loads
+
+### The relay says 10A. Why is the recommended load 4A?
+
+10A is the most the relay can switch. 4A is the load to plan for direct switching. Above it, use a contactor or SSR, and allow for a GI box up to 3 inches deep.
+
+On TAC 2, TAC 3, TAC 4 and TAC 6+ the 10A is **shared by all the load buttons**, so the limit per load drops:
+
+| Switch | Plan per load |
+|---|---|
+| TAC 1, TAC 2 | Up to 4A |
+| TAC 3 | Up to 3A |
+| TAC 4, TAC 6+ | Up to 2A |
+
+### What is the difference between TAC 6 and TAC 6+?
+
+**TAC 6 has no relay.** Its 6 buttons only trigger scenes and automations. **TAC 6+** switches 4 loads and has 2 scene buttons.
+
+For a board with 5 to 8 circuits, use two switches whose load buttons add up, such as 2 × TAC 4 for 8 circuits. Do not count TAC 6 buttons as circuits.
+
+### What do I use for a geyser, heater or pump?
+
+Layer Relay 1 HL (40A) behind a conventional switch, or TAC HL (20A) as the switch itself. The maximum geyser kW and pump HP for each are still to be confirmed, so ask Smartify support for large appliances. Use one per appliance, with correct cable sizing and circuit protection, installed by a qualified electrician. Do not connect these loads directly to Layer Relay 1, Layer Relay 2 or a TOQ channel.
+
+## Boxes, plates and neutral
+
+### Will a TOQ panel fit the existing box?
+
+Match the GI box size. Every TOQ panel goes 37.1 mm behind the wall, so a standard box depth works.
+
+| GI box | Panels that fit |
+|---|---|
+| 2M | TOQ 4T, TOQ 1S+USB |
+| 4M | TOQ 8T, TOQ 4T+1S, TOQ 4T+2F |
+| 6/8M | TOQ 10T, TOQ 8T+1F, TOQ 8T+1S, TOQ 4T+2F+1S, TOQ 6T+1F+1S |
+| 12M | TOQ 10T+3S |
+
+There is no 3M TOQ panel. Plate and cut-out sizes are in the [Specifications Reference](/docs/for-installers/specs-reference#toq-touch-panels).
+
+### Can a customer swap a panel for its socket version later?
+
+Each of these swaps needs a bigger box, so decide before the boxes go in:
+
+| From | To | Box change |
+|---|---|---|
+| TOQ 4T | TOQ 4T+1S | 2M to 4M |
+| TOQ 8T | TOQ 8T+1S | 4M to 6/8M |
+| TOQ 4T+2F | TOQ 4T+2F+1S | 4M to 6/8M |
+| TOQ 10T | TOQ 10T+3S | 6/8M to 12M |
+
+### Is a neutral wire needed?
+
+- **Wired TAC switches:** yes, live and neutral.
+- **Interface 4, Interface 3.5 and Interface 10:** yes, live and neutral. Interface 10 can also run on USB-C power. Interface 10A needs live and neutral on a 230V adapter, but not on PoE.
+- **TAC SS and Interface Scene:** no. They run on batteries and need no wiring.
+- **Anything else:** check the wiring diagram supplied with the exact model.
+
+## Hubs and gateways
+
+### How many hubs does a home need?
+
+One Core LAN per 1,000 sq ft **on each floor**, rounded up, then add the floors. Three floors of 2,000 sq ft need 6. The same count applies to Core Matter, which is the choice for Apple Home or Matter.
+
+### How many devices can one hub take?
+
+Core LAN up to 300, Core Matter up to 128, and Core LAN (WiFi) up to 50. Still count hubs by area, because signal runs out before the device limit does in most homes.
+
+### How is a hub powered?
+
+By its USB-C adapter from a nearby 6A socket, or over PoE through a PoE converter that gives both power and network. Either way it needs a LAN cable.
+
+### How does Core VRV connect to the AC system?
+
+To the VRF communication port (X, Y). It runs on an external power adapter: never connect 230V to it directly. Check that the VRV/VRF system is compatible before ordering. It also needs a Zigbee hub.
+
+## IR control
+
+### Which IR blaster?
+
+| Need | Use |
+|---|---|
+| Standard AC and TV control over Wi-Fi | Reach IR |
+| Also RF remotes (433/315 MHz), such as RF curtains | Reach IR+ |
+| Also room temperature and humidity | Reach IR Pro |
+| Zigbee instead of Wi-Fi | Reach IR Zigbee (needs Core LAN or Core Matter) |
+
+Use one per room. One blaster covers both the AC and the TV, as long as it can see both: IR does not pass through walls or closed cabinet doors. All four are plug-in, so plan a power point nearby.
+
+## Curtains
+
+### Can Smartify control a curtain motor the customer already has?
+
+Yes, if it is an AC motor within 2A and 500W: use one Layer Shutter per motor. TAC SH does the same from a wall switch for AC motors up to 150W. Neither works with DC motors.
+
+The AOK Zigbee Motor joins the hub directly and needs no Layer Shutter.
+
+## Motion and presence
+
+### Which sensor for a room where people sit still?
+
+Aware Wave or Aware Wave Pro. They use mmWave radar and detect a person who is barely moving. Aware Motion is a PIR sensor and needs movement, so it suits passages and entrances.
+
+| Sensor | Power |
+|---|---|
+| Aware Motion | CR2450 battery |
+| Aware Wave | USB, 5V 1A |
+| Aware Wave Pro | Mains, ceiling mounted |
+
+Sensors do not switch anything by themselves. The light or exhaust fan also needs a relay, smart switch or panel channel.

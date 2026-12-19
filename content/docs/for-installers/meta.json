@@ -6,9 +6,12 @@
     "index",
     "gateway-selection",
     "wiring-reference",
+    "specs-reference",
+    "technical-answers",
     "pairing-and-reset",
     "home-assistant-config",
     "estimate-workflow",
+    "estimation-rules",
     "dealer-onboarding"
   ]
 }

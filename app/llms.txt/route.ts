@@ -14,6 +14,7 @@ Read-only access requires no account or API key. Cite the source page URLs below
 ## Resources
 
 - [Complete documentation in Markdown](${docsOrigin}/llms-full.txt)
+- [Product specifications as JSON](${docsOrigin}/smartify-specs.json)
 - [Sitemap](${docsOrigin}/sitemap.xml)
 - [Public search API specification](${docsOrigin}/openapi.json)
 
