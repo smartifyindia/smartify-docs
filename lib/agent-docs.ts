@@ -9,5 +9,6 @@ export function publicDocPages() {
 }
 
 export async function markdownPage(page: ReturnType<typeof publicDocPages>[number]) {
-  return `# ${page.data.title}\n\nSource: ${docsOrigin}${page.url}\n\n${await page.data.getText('processed')}`;
+  const { title, description } = page.data as unknown as { title: string; description?: string };
+  return `# ${title}\n\nSource: ${docsOrigin}${page.url}\n\n${description ? `${description}\n\n` : ''}${await page.data.getText('processed')}`;
 }

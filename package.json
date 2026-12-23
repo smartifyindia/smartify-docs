@@ -13,7 +13,8 @@
     "test": "python3 -m unittest discover -s tests",
     "type-check": "tsc --noEmit",
     "ci": "npm test && npm run cf:build && npm run type-check && npm run test:discovery",
-    "test:discovery": "node tests/agent-discovery.test.mjs"
+    "test:discovery": "node tests/agent-discovery.test.mjs",
+    "images": "node scripts/web-images.mjs"
   },
   "dependencies": {
     "fumadocs-core": "^15.8.5",
@@ -28,11 +29,11 @@
   "devDependencies": {
     "@opennextjs/cloudflare": "1.20.15",
     "@tailwindcss/postcss": "^4.2.4",
-    "@tailwindcss/typography": "^0.5.0",
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "postcss": "^8.4.0",
+    "sharp": "0.35.5",
     "tailwindcss": "^4.2.4",
     "typescript": "^5.0.0",
     "wrangler": "^4.84.1"

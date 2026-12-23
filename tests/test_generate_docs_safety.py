@@ -62,7 +62,7 @@ class MdxEscaping(unittest.TestCase):
         # Only generator-authored tags may remain.
         import re
         tags = set(re.findall(r"<(/?[A-Za-z]+)", body))
-        self.assertTrue(tags <= {"Callout", "/Callout"}, tags)
+        self.assertTrue(tags <= {"Callout", "/Callout", "ProductHeader", "/ProductHeader"}, tags)
 
     def test_assistant_cannot_break_out_of_badge(self):
         page = g.product_page(product(assistants=["`\n\nexport const injected = 1\n\n{process.exit()} <X/>\n`"]), "sensors")

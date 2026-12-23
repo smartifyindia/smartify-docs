@@ -8,6 +8,9 @@ export const docs = defineDocs({
 
 export default defineConfig({
   mdxOptions: {
+    // Keep photo addresses as written instead of bundling a second copy of each PNG;
+    // mdx-components.tsx swaps in the small WebP copies.
+    remarkImageOptions: { useImport: false },
     remarkPlugins: [remarkMdxMermaid],
     rehypePlugins: [],
   },

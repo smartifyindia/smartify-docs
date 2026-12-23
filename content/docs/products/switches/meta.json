@@ -1,8 +1,6 @@
 {
   "title": "TAC Smart Switches",
   "pages": [
-    "index",
-    "4-gang-scene-switch",
     "tac-1",
     "tac-2",
     "tac-3",
@@ -13,6 +11,7 @@
     "tac-hl",
     "tac-k",
     "tac-s",
-    "tac-ss"
+    "tac-ss",
+    "4-gang-scene-switch"
   ]
 }

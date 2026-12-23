@@ -8,8 +8,9 @@ import json
 import os
 import re
 import shutil
+import subprocess
 from pathlib import Path
-from collections import defaultdict
+from collections import Counter
 
 # ── Paths ──────────────────────────────────────────────────────────────────────
 SCRIPT_DIR = Path(__file__).parent
@@ -21,6 +22,7 @@ IMAGES_SRC = CATALOG_DIR / "images"
 DOCS_DIR = SCRIPT_DIR / "content" / "docs"
 CONTENT_DIR = DOCS_DIR / "products"
 PUBLIC_IMAGES = SCRIPT_DIR / "public" / "images"
+PUBLISHED_SPECS = SCRIPT_DIR / "public" / "smartify-specs.json"  # box and cut-out sizes
 
 # ── Category mapping ───────────────────────────────────────────────────────────
 # Maps products.json category[0] → folder slug, display name, description, icon
@@ -109,6 +111,45 @@ CATEGORY_MAP = {
         "icon": "ToggleLeft",
         "order": 3,
     },
+}
+
+# Product range (first word of the name) → heading anchor on the specifications reference.
+RANGE_SPECS = {
+    "TAC": "tac-tactile-switches",
+    "TOQ": "toq-touch-panels",
+    "Layer": "layer-retrofit-modules",
+    "Core": "core-gateways",
+    "Convergia": "core-gateways",
+    "Lume": "lume-led-controllers",
+    "Aware": "aware-sensors",
+    "Reach": "reach-ir-and-rf-blasters",
+    "Interface": "interface-screens-and-scene-switches",
+}
+
+# Categories that connect to mains wiring and so need the wiring reference.
+WIRED_CATEGORIES = {"switches", "panels", "retrofit", "led-controllers"}
+
+# Product whose photo stands for its category on the landing page.
+CATEGORY_COVER = {
+    "switches": "TAC 4",
+    "panels": "TOQ 8T+1F",
+    "retrofit": "Layer Relay 2",
+    "sensors": "Aware Motion",
+    "gateways": "Core Matter",
+    "ir-blasters": "Reach IR Pro",
+    "led-controllers": "Lume CV RGB+",
+}
+
+# Products covered by one section of a category guide that spans several devices.
+PRODUCT_GUIDE_SECTION = {
+    "Aware Motion": "Motion Sensor",
+    "Aware Wave": "mmWave Presence Sensor (USB & Ceiling)",
+    "Aware Wave Pro": "mmWave Presence Sensor (USB & Ceiling)",
+    "Aware Contact": "Contact Sensor",
+    "Aware Vibration": "Vibration Sensor",
+    "Core LAN": "Wired Gateway",
+    "Core VRV": "VRV Gateway",
+    "Core DALI": "DALI Gateway",
 }
 
 # ── Installation guides per category ──────────────────────────────────────────
@@ -367,8 +408,8 @@ def image_path_for(product: dict) -> str | None:
     return f"/images/{quote(filename)}"
 
 
-def specs_table(specs: dict) -> str:
-    """Render specs as an MDX table."""
+def specs_table(specs: dict, extra: list[tuple[str, str]] = ()) -> str:
+    """Render specs, then any extra (label, value) rows, as an MDX table."""
     rows = []
     field_labels = {
         "channels": "Channels",
@@ -396,6 +437,8 @@ def specs_table(specs: dict) -> str:
                 # Avoid duplicates
                 if not any(label.lower() in r.lower() for r in rows):
                     rows.append(f"| {label} | {val} |")
+
+    rows += [f"| {label} | {mdx_safe(value)} |" for label, value in extra]
 
     if not rows:
         return ""
@@ -454,6 +497,16 @@ def mdx_safe(s) -> str:
     return mdx_text(s).replace("|", "&#124;")
 
 
+def mdx_line(s) -> str:
+    """Escape catalog text for a single-line list item."""
+    return " ".join(mdx_text(s).split())
+
+
+def mdx_attr(s) -> str:
+    """Escape catalog text for a double-quoted JSX attribute."""
+    return mdx_line(s).replace('"', "&quot;")
+
+
 def mdx_alt(s) -> str:
     """Escape catalog text for markdown image alt text."""
     s = " ".join(mdx_text(s).split())
@@ -489,6 +542,88 @@ def strip_embedded_specs(text: str) -> str:
     return text.strip()
 
 
+def natural_key(p: dict) -> list:
+    """Sort key that puts TOQ 4T before TOQ 10T."""
+    return [(0, int(part)) if part.isdigit() else (1, part)
+            for part in re.split(r"(\d+)", p["name"].lower()) if part]
+
+
+def sort_products(products: list[dict]) -> list[dict]:
+    """Order a category for browsing: its largest range first, then by name."""
+    sizes = Counter(p["name"].split()[0] for p in products)
+    return sorted(products, key=lambda p: (-sizes[p["name"].split()[0]], natural_key(p)))
+
+
+def published_mounting_rows(name: str) -> list[tuple[str, str]]:
+    """Wall box and cut-out sizes from the published specs file, for panels that have them."""
+    specs = {x["name"]: x for x in json.loads(PUBLISHED_SPECS.read_text())["products"]}.get(name, {})
+    if not specs.get("furniture_cutout_mm"):
+        return []
+
+    def size(value: str) -> str:
+        return value.replace(" x ", " × ") + " mm"
+
+    rows = [
+        ("GI box", specs.get("gi_box")),
+        ("Glass plate (W × H)", size(specs["plate_size_mm"]) if specs.get("plate_size_mm") else None),
+        ("Furniture cut-out (W × H)", size(specs["furniture_cutout_mm"])),
+        ("Depth behind wall", f"{specs['depth_behind_wall_mm']} mm" if specs.get("depth_behind_wall_mm") else None),
+    ]
+    return [(label, value) for label, value in rows if value]
+
+
+def range_specs_link(name: str) -> str | None:
+    """Section of the specifications reference that lists this product's range."""
+    anchor = RANGE_SPECS.get(name.split()[0])
+    return f"/docs/for-installers/specs-reference#{anchor}" if anchor else None
+
+
+def pairing_link(p: dict, category_slug: str) -> str | None:
+    """Link to the published pairing procedure, or None when the device does not pair over Zigbee/Wi-Fi.
+
+    Points at a section only when that section covers the product; other Zigbee devices
+    get the page itself, which carries the general rules.
+    """
+    page = "/docs/for-installers/pairing-and-reset"
+    name = p["name"]
+    protocol = p.get("protocol") or ""
+    if category_slug == "gateways" or not protocol.startswith(("Zigbee", "Wi-Fi 2.4")):
+        return None
+    if name in {"TAC 1", "TAC 2", "TAC 3", "TAC 4", "TAC 6", "TAC 6+", "TAC HL", "TAC SH"}:
+        return f"{page}#tac-switches"
+    if name.startswith(("Layer Relay", "Layer Dimmer")):
+        return f"{page}#retrofit-modules"
+    for prefix, anchor in (("TOQ ", "toq-panels"), ("Reach ", "ir-blasters"), ("Aware Wave", "mmwave-sensors"), ("Aware ", "sensors")):
+        if name.startswith(prefix):
+            return f"{page}#{anchor}"
+    return page
+
+
+def installer_links(p: dict, category_slug: str) -> str:
+    """Links from a product to the installer pages that cover it."""
+    name = p["name"]
+    links = [("Pairing and reset", pairing_link(p, category_slug))]
+    if category_slug in WIRED_CATEGORIES:
+        links.append(("Wiring reference", "/docs/for-installers/wiring-reference"))
+    if category_slug == "gateways":
+        links.append(("Choose a gateway", "/docs/for-installers/gateway-selection"))
+    links.append(("Compare the range", range_specs_link(name)))
+    return " ".join(f"[{label}]({href})" for label, href in links if href)
+
+
+def install_guide_for(name: str, category_slug: str) -> str:
+    """Category guide, cut down to the one section for this product where that is unambiguous."""
+    guide = INSTALL_GUIDES.get(category_slug, "")
+    section = PRODUCT_GUIDE_SECTION.get(name)
+    if not section:
+        return guide
+    head, *sections = re.split(r"(?m)^(?=### )", guide)
+    match = [text for text in sections if text.startswith(f"### {section}\n")]
+    if len(match) != 1:
+        raise ValueError(f"no install section {section!r} in the {category_slug} guide")
+    return head + match[0]
+
+
 def product_page(p: dict, category_slug: str) -> str:
     """Generate MDX content for a single product page."""
     name = p["name"]
@@ -520,18 +655,27 @@ description: {yaml_str(tech_first_line)}
     # Hero image
     hero = f"\n![{mdx_alt(name)}]({img})\n" if img else ""
 
-    # Quick-info line
-    quick = []
-    if protocol:
-        quick.append(f"**Protocol:** {mdx_text(protocol)}")
+    # Key facts
+    facts = []
     if device_type:
-        quick.append(f"**Type:** {mdx_text(device_type)}")
+        facts.append(f"- **Type:** {mdx_line(device_type)}")
+    if protocol:
+        facts.append(f"- **Protocol:** {mdx_line(protocol)}")
     if pricing.get("srp_inr"):
-        quick.append(f"**SRP:** {inr(pricing['srp_inr'])}")
-    quick_block = f"\n{'  ·  '.join(quick)}\n" if quick else ""
+        facts.append(f"- **SRP:** {inr(pricing['srp_inr'])} (incl. GST)")
+    facts_block = "\n" + "\n".join(facts) + "\n" if facts else ""
 
     # Works with badges
     assistants_str = assistants_badges(assistants)
+
+    header = (
+        "\n<ProductHeader>\n"
+        + hero
+        + facts_block
+        + assistants_str
+        + f"\n{installer_links(p, category_slug)}\n"
+        + "\n</ProductHeader>\n"
+    )
 
     # Callouts — moved to top, before any section headings
     callouts = []
@@ -541,15 +685,16 @@ description: {yaml_str(tech_first_line)}
         callouts.append(f'<Callout type="info">Requires: {mdx_text(dependencies)}</Callout>')
     callouts_section = ("\n" + "\n\n".join(callouts) + "\n") if callouts else ""
 
-    # Description — technical prose only (embedded spec list stripped)
-    desc_section = f"\n## Description\n\n{mdx_text(tech_prose)}\n" if tech_prose else ""
+    # Description — the first line is already on the page as its description
+    more_prose = tech_prose.partition("\n")[2].strip()
+    desc_section = f"\n## Description\n\n{mdx_text(more_prose)}\n" if more_prose else ""
 
     # Specifications table
-    specs_str = specs_table(specs)
+    specs_str = specs_table(specs, published_mounting_rows(name))
     specs_section = f"\n## Specifications\n\n{specs_str}\n" if specs_str else ""
 
     # Installation — category guide on every product page (self-contained for installers)
-    install_guide = INSTALL_GUIDES.get(category_slug, "")
+    install_guide = install_guide_for(name, category_slug)
     install_section = f"\n{install_guide}\n" if install_guide else ""
 
     # Ordering (renamed from Pricing)
@@ -561,19 +706,17 @@ description: {yaml_str(tech_first_line)}
     if pricing.get("hsn"):
         pricing_rows.append(f"| HSN Code | {mdx_safe(str(pricing['hsn']))} |")
     ordering_section = (
-        "\n## Ordering\n\n| | |\n|---|---|\n" + "\n".join(pricing_rows) + "\n"
+        "\n## Ordering\n\n| Detail | Value |\n|---|---|\n" + "\n".join(pricing_rows) + "\n"
         if pricing_rows
         else ""
     )
 
     return (
         frontmatter
-        + hero
-        + quick_block
-        + assistants_str
+        + header
         + callouts_section
-        + desc_section
         + specs_section
+        + desc_section
         + install_section
         + ordering_section
     )
@@ -582,73 +725,98 @@ description: {yaml_str(tech_first_line)}
 def category_index(slug: str, title: str, products: list[dict]) -> str:
     """Generate MDX for a category index page."""
     overview = CATEGORY_OVERVIEW.get(slug, f"{title} products from Smartify.")
-    overview_safe = overview.replace(":", "—")  # Avoid YAML colon issues if used in frontmatter
     install_guide = INSTALL_GUIDES.get(slug, "")
 
-    # Product list
-    product_links = []
+    cards = []
     for p in products:
-        img = image_path_for(p)
-        consumer = p.get("description", {}).get("consumer", "") or ""
-        desc = mdx_text(consumer.splitlines()[0]) if consumer.strip() else ""
         srp = p.get("pricing", {}).get("srp_inr")
-        srp_str = f" — {inr(srp)}" if srp else ""
-        link_slug = product_slug(p)
-        card_desc = f"{desc}{srp_str}" if srp_str else desc
-        safe_title = mdx_text(p["name"]).replace('"', "&quot;")
-        product_links.append(
-            f'  <Card href="/docs/products/{slug}/{link_slug}" title="{safe_title}">\n    {card_desc}\n  </Card>'
-        )
+        summary = [mdx_line(p.get("device_type")), f"SRP {inr(srp)} incl. GST" if srp else ""]
+        cards.append(product_card(
+            f"/docs/products/{slug}/{product_slug(p)}", p["name"], image_path_for(p),
+            "\n\n".join(part for part in summary if part),
+        ))
 
-    products_cards = "<Cards>\n" + "\n".join(product_links) + "\n</Cards>"
+    links = []
+    for anchor in dict.fromkeys(filter(None, (range_specs_link(p["name"]) for p in products))):
+        range_name = next(p["name"].split()[0] for p in products if range_specs_link(p["name"]) == anchor)
+        links.append(f"- [{range_name} specifications in one table]({anchor})")
+    if slug == "gateways":
+        links.append("- [Which gateway to choose](/docs/for-installers/gateway-selection)")
+    if any(pairing_link(p, slug) for p in products):
+        links.append("- [Pairing and factory reset](/docs/for-installers/pairing-and-reset)")
+    if slug in WIRED_CATEGORIES:
+        links.append("- [Wiring reference](/docs/for-installers/wiring-reference)")
+    links_block = "\n".join(links)
 
     return f"""---
 title: {yaml_str(title)}
 description: {yaml_str(overview)}
 ---
 
-{overview}
-
 ## Products in this category
 
-{products_cards}
+{card_grid(cards)}
+
+## Installer references
+
+{links_block}
 
 {install_guide}
 """
 
 
+def card_grid(cards: list[str]) -> str:
+    return "<ProductCards>\n" + "\n".join(cards) + "\n</ProductCards>"
+
+
+def product_card(href: str, title: str, image: str | None, body: str) -> str:
+    """One photo card. `body` must already be escaped."""
+    # The web server only finds file names with literal brackets, not %28 and %29.
+    src = image.replace("%28", "(").replace("%29", ")") if image else ""
+    image_attr = f' image="{mdx_attr(src)}"' if src else ""
+    return f'<ProductCard href="{href}" title="{mdx_attr(title)}"{image_attr}>\n\n{body}\n\n</ProductCard>'
+
+
 def top_level_index(by_category: dict) -> str:
     """Generate the top-level docs/index.mdx welcome page."""
-    card_items = []
+    cards = []
     for slug, data in sorted(by_category.items(), key=lambda x: x[1]["order"]):
-        safe_title = data["title"].replace('"', "&quot;")
-        desc = CATEGORY_OVERVIEW.get(slug, "")
-        card_items.append(
-            f'  <Card href="/docs/products/{slug}" title="{safe_title}">\n    {desc}\n  </Card>'
-        )
-    cards_block = "<Cards>\n" + "\n".join(card_items) + "\n</Cards>"
+        products = data["products"]
+        cover = next((p for p in products if p["name"] == CATEGORY_COVER.get(slug)), products[0] if products else None)
+        cards.append(product_card(
+            f"/docs/products/{slug}", data["title"], image_path_for(cover) if cover else None,
+            f"{len(products)} products",
+        ))
+    cards_block = card_grid(cards)
 
     return f"""---
 title: "Intro"
 description: "Technical documentation for Smartify — specs, wiring guides, and integration references for every product in the catalog."
 ---
 
-This is the technical documentation for **Smartify** — a Zigbee 3.0 smart home platform built for Indian homes.
-
-## What's in these docs
-
-| Section | What you'll find |
-|---|---|
-| [Getting Started](/docs/products/getting-started) | Gateway setup, Home Assistant install, first device pairing |
-| [Why Smartify](/docs/products/why-smartify) | How Zigbee compares to WiFi switches, platform independence, Indian market fit |
-| [Products](#products) | Specs, wiring, and integration details for every device in the catalog |
-| [Support](/docs/products/support) | Troubleshooting, contact info, community links |
-| [Warranty](/docs/products/warranty) | 5-year warranty terms and how to make a claim |
-| [For Installers](/docs/for-installers) | Pairing & reset procedures, Home Assistant config, wiring reference, dealer onboarding |
+<DocsSearch />
 
 ## Products
 
 {cards_block}
+
+## Installing or fixing something
+
+- [Pair or factory reset a device](/docs/for-installers/pairing-and-reset)
+- [Compare load ratings, box sizes and cut-outs](/docs/for-installers/specs-reference)
+- [Wire a switch, relay, dimmer or shutter](/docs/for-installers/wiring-reference)
+- [Choose a gateway](/docs/for-installers/gateway-selection)
+- [Answers to common site questions](/docs/for-installers/technical-answers)
+- [Set up Home Assistant](/docs/for-installers/home-assistant-config)
+
+## New to Smartify
+
+Smartify is a Zigbee 3.0 smart home platform built for Indian homes.
+
+- [Getting started](/docs/products/getting-started): gateway setup, Home Assistant install, first device pairing
+- [Why Smartify](/docs/products/why-smartify): how Zigbee compares to WiFi switches, platform independence, Indian market fit
+- [Support](/docs/products/support): troubleshooting and contact information
+- [Warranty](/docs/products/warranty): 5-year warranty terms and how to make a claim
 
 ## Compatible Platforms
 
@@ -1296,6 +1464,11 @@ def copy_images(src: Path, dest_dir: Path) -> tuple[int, int]:
     return count, skipped
 
 
+def make_web_images() -> None:
+    """Refresh public/images-web and lib/web-images.json from public/images."""
+    subprocess.run(["node", str(Path(__file__).parent / "scripts" / "web-images.mjs")], check=True)
+
+
 def normalize_known_catalog_discrepancies(product: dict) -> dict:
     """Preserve the verified IMS 609 correction until the catalog is updated."""
     if product.get("sku") != "38676065011":
@@ -1355,14 +1528,14 @@ def main():
     for slug, data in sorted(by_slug.items(), key=lambda x: x[1]["order"]):
         cat_dir = CONTENT_DIR / slug
         title = data["title"]
-        cat_products = data["products"]
+        cat_products = sort_products(data["products"])
         print(f"\nWriting {slug}/ ({len(cat_products)} products)…")
 
         # index.mdx
         write_file(cat_dir / "index.mdx", category_index(slug, title, cat_products))
 
         # per-product pages
-        page_slugs = ["index"]
+        page_slugs = []  # the folder itself links to index.mdx
         for p in cat_products:
             p_slug = product_slug(p)
             if p_slug in page_slugs:
@@ -1411,6 +1584,9 @@ def main():
     PUBLIC_IMAGES.mkdir(parents=True, exist_ok=True)
     count, skipped = copy_images(IMAGES_SRC, PUBLIC_IMAGES)
     print(f"  ✓ {count} images copied to public/images/" + (f" ({skipped} skipped)" if skipped else ""))
+
+    print("\nMaking small WebP copies for the pages…")
+    make_web_images()
 
     print("\n✅ Done! Run `npm install && npm run dev` to start the site.")
 

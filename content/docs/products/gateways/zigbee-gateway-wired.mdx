@@ -3,21 +3,23 @@ title: "Core LAN"
 description: "A wired Zigbee 3.0 gateway that acts as the central coordinator for all Zigbee devices in the system. Connects via Ethernet for a stable, low-latency network backbone."
 ---
 
+<ProductHeader>
+
 ![Core LAN](/images/Zigbee%20Gateway%20%28Wired%29.png)
 
-**Protocol:** Zigbee 3.0  ·  **Type:** Zigbee Coordinator / Gateway  ·  **SRP:** ₹8,100
+- **Type:** Zigbee Coordinator / Gateway
+- **Protocol:** Zigbee 3.0
+- **SRP:** ₹8,100 (incl. GST)
 
 **Works with:** `Amazon Alexa` · `Google Home` · `Siri / Apple HomeKit`
+
+[Choose a gateway](/docs/for-installers/gateway-selection) [Compare the range](/docs/for-installers/specs-reference#core-gateways)
+
+</ProductHeader>
 
 <Callout type="warn">Does not control electrical loads. Requires stable LAN connection for operation.</Callout>
 
 <Callout type="info">Requires: Wired Ethernet router connection</Callout>
-
-## Description
-
-A wired Zigbee 3.0 gateway that acts as the central coordinator for all Zigbee devices in the system. Connects via Ethernet for a stable, low-latency network backbone.
-
-Supports up to 128 Zigbee devices and enables device pairing, scene automation, remote control, and unified device management through compatible mobile applications and automation platforms.
 
 ## Specifications
 
@@ -33,6 +35,10 @@ Supports up to 128 Zigbee devices and enables device pairing, scene automation, 
 | Connectivity | RJ45 Ethernet |
 | Working Humidity | 10%–90% RH (non-condensing) |
 
+## Description
+
+Supports up to 128 Zigbee devices and enables device pairing, scene automation, remote control, and unified device management through compatible mobile applications and automation platforms.
+
 
 ## Setup
 
@@ -42,27 +48,11 @@ Supports up to 128 Zigbee devices and enables device pairing, scene automation, 
 3. Add the gateway in Home Assistant (Zigbee integration → EZSP or Zigbee2MQTT).
 4. Begin pairing Zigbee devices.
 
-### Matter Gateway (Convergia)
-1. Connect via Ethernet.
-2. Add to Apple Home, Google Home, or SmartThings using the Matter QR code on the device.
-3. All Zigbee child devices appear automatically in the Matter fabric.
-
-### VRV Gateway
-Bridges Zigbee to VRV/VRF air conditioning systems (Daikin, Mitsubishi, etc.).
-- Wire the gateway's X, Y terminals to the VRF communication port (X, Y) of the VRV/VRF system.
-- Power the gateway from its external adapter. Do not connect 220V directly.
-- Confirm your VRV/VRF system is compatible before installation.
-
-### DALI Gateway
-Bridges Zigbee to DALI-2 lighting systems.
-- Connect DALI bus terminals to the DALI line.
-- Each gateway supports up to 64 DALI addresses.
-- Configure via Home Assistant DALI integration.
 
 
 ## Ordering
 
-| | |
+| Detail | Value |
 |---|---|
 | SRP (incl. GST) | ₹8,100 |
 | GST Rate | 18% |

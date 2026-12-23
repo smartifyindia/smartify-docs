@@ -10,6 +10,11 @@ interface Props {
   params: Promise<{ slug?: string[] }>;
 }
 
+const socialImage = { url: '/og-image.png', width: 1200, height: 630, alt: 'Smartify product documentation' };
+
+// The landing page keeps its "Intro" title for search engines and the sidebar.
+const LANDING_URL = '/docs/products';
+
 export async function generateStaticParams() {
   return source.generateParams();
 }
@@ -22,11 +27,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const data = page.data as unknown as { title: string; description?: string; toc: unknown; full?: boolean; body: unknown; structuredData: unknown };
 
-  const ogUrl = new URLSearchParams({
-    title: data.title,
-    description: data.description ?? '',
-  });
-
   return {
     title: data.title,
     description: data.description,
@@ -35,19 +35,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: data.description,
       type: 'article',
       url: `https://docs.smartify.in/docs/${slug?.join('/') ?? ''}`,
-      images: [
-        {
-          url: `/api/og?${ogUrl.toString()}`,
-          width: 1200,
-          height: 630,
-          alt: data.title,
-        },
-      ],
+      images: [socialImage],
     },
     twitter: {
       card: 'summary_large_image',
       title: data.title,
       description: data.description,
+      images: [socialImage.url],
     },
     alternates: {
       canonical: `https://docs.smartify.in/docs/${slug?.join('/') ?? ''}`,
@@ -59,7 +53,7 @@ export default async function Page({ params }: Props) {
   const { slug } = await params;
 
   if (!slug || slug.length === 0) {
-    redirect('/docs/products');
+    redirect(LANDING_URL);
   }
 
   const page = source.getPage(slug);
@@ -78,8 +72,8 @@ export default async function Page({ params }: Props) {
         single: false,
       }}
     >
-      <DocsTitle>{data.title}</DocsTitle>
-      <DocsDescription>{data.description}</DocsDescription>
+      <DocsTitle>{page.url === LANDING_URL ? 'Smartify product documentation' : data.title}</DocsTitle>
+      <DocsDescription className="mb-0">{data.description}</DocsDescription>
       <DocsBody>
         <MDX components={getMDXComponents()} />
       </DocsBody>

@@ -1,7 +1,6 @@
 {
   "title": "LED Controllers",
   "pages": [
-    "index",
     "led-controller-cc-cct",
     "led-controller-cv-rgbpluscct"
   ]
