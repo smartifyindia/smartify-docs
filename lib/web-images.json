@@ -367,6 +367,14 @@
     "page": "toq-10-button-panel-black-page-2866d32eff.webp",
     "zoom": "toq-10-button-panel-black-zoom-2866d32eff.webp"
   },
+  "TOQ 10T plus 3S - Black Gold.png": {
+    "sha256": "732bf69832a425688f5337e7daf44236864d7e35e78aa04465e4c03d9570f4b1",
+    "width": 800,
+    "height": 800,
+    "thumb": "toq-10t-plus-3s-black-gold-thumb-e1caedbb77.webp",
+    "page": "toq-10t-plus-3s-black-gold-page-e1caedbb77.webp",
+    "zoom": "toq-10t-plus-3s-black-gold-zoom-e1caedbb77.webp"
+  },
   "TOQ 4T - Black Gold.png": {
     "sha256": "1c48804477e1f5c9b415cd4975c8cc3d6abc74ab5b05748d849c7bbc1ebb6e75",
     "width": 800,
@@ -375,6 +383,30 @@
     "page": "toq-4t-black-gold-page-a16ee43842.webp",
     "zoom": "toq-4t-black-gold-zoom-a16ee43842.webp"
   },
+  "TOQ 4T plus 1S - Black Gold.png": {
+    "sha256": "97c78d522de306af34bc54336bbc43d72660d8721933b447e6cc04d8f8ab2a2d",
+    "width": 800,
+    "height": 800,
+    "thumb": "toq-4t-plus-1s-black-gold-thumb-4901e9d222.webp",
+    "page": "toq-4t-plus-1s-black-gold-page-4901e9d222.webp",
+    "zoom": "toq-4t-plus-1s-black-gold-zoom-4901e9d222.webp"
+  },
+  "TOQ 4T plus 2F - Black Gold.png": {
+    "sha256": "b3c73a0e27c64225ff6ef45592950290c642119c44dd1455e07b8a3c484a795e",
+    "width": 800,
+    "height": 800,
+    "thumb": "toq-4t-plus-2f-black-gold-thumb-557559ea06.webp",
+    "page": "toq-4t-plus-2f-black-gold-page-557559ea06.webp",
+    "zoom": "toq-4t-plus-2f-black-gold-zoom-557559ea06.webp"
+  },
+  "TOQ 4T plus 2F plus 1S - Black Gold.png": {
+    "sha256": "ab2968a2395a04b9520c29c7b172636e1ca6d176acb02697b63fdaf8af8b7b0b",
+    "width": 800,
+    "height": 800,
+    "thumb": "toq-4t-plus-2f-plus-1s-black-gold-thumb-4988108c8a.webp",
+    "page": "toq-4t-plus-2f-plus-1s-black-gold-page-4988108c8a.webp",
+    "zoom": "toq-4t-plus-2f-plus-1s-black-gold-zoom-4988108c8a.webp"
+  },
   "TOQ 8T - Black Gold.png": {
     "sha256": "ca1c9d0154b2ff993e9435f638781b6c979c809fdfa95395f8ba8fd1499fcd9e",
     "width": 800,
@@ -382,6 +414,22 @@
     "thumb": "toq-8t-black-gold-thumb-eea0e08272.webp",
     "page": "toq-8t-black-gold-page-eea0e08272.webp",
     "zoom": "toq-8t-black-gold-zoom-eea0e08272.webp"
+  },
+  "TOQ 8T plus 1F - Black Gold.png": {
+    "sha256": "85c84d26ba44a89da0f052250f81d53d6fe87d7afcf3d10c45e9c17b37cbf61a",
+    "width": 800,
+    "height": 800,
+    "thumb": "toq-8t-plus-1f-black-gold-thumb-b1c231f521.webp",
+    "page": "toq-8t-plus-1f-black-gold-page-b1c231f521.webp",
+    "zoom": "toq-8t-plus-1f-black-gold-zoom-b1c231f521.webp"
+  },
+  "TOQ 8T plus 1S - Black Gold.png": {
+    "sha256": "74fcc6de61afa5997a8c1b25cebacb6bc0d86e68c7d7eaee4c61758f293c7fab",
+    "width": 800,
+    "height": 800,
+    "thumb": "toq-8t-plus-1s-black-gold-thumb-69686651a2.webp",
+    "page": "toq-8t-plus-1s-black-gold-page-69686651a2.webp",
+    "zoom": "toq-8t-plus-1s-black-gold-zoom-69686651a2.webp"
   },
   "TOQ Dual Fan Control with Socket - Black Gold.png": {
     "sha256": "1d1263f1549b0cc2f09355b1ce8e8804de01be2a4dc5f282a70381838b03d44a",
