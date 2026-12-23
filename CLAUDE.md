@@ -11,6 +11,7 @@ npm run cf:build     # Full Cloudflare bundle: next build + @opennextjs/cloudfla
 npm run preview      # cf:build + wrangler pages dev (local Cloudflare Worker preview)
 npm run deploy       # cf:build + wrangler deploy → docs.smartify.in
 python3 generate_docs.py  # Regenerate all MDX from products.json + copy images
+npm run images       # Refresh the small WebP photos after changing public/images by hand
 ```
 
 ## Architecture
@@ -23,7 +24,7 @@ All MDX under `content/docs/` is **generated** — never edit it by hand.
 
 1. `smartify-product-catalog/products.json` is the single source of truth
 2. `generate_docs.py` reads it and writes all MDX pages + `meta.json` files
-3. It also copies product PNGs from `smartify-product-catalog/images/` → `public/images/`
+3. It also copies product PNGs from `smartify-product-catalog/images/` → `public/images/`, then runs `scripts/web-images.mjs`, which writes small WebP copies to `public/images-web/` and their list to `lib/web-images.json` (commit both; a test fails if they are out of date)
 4. Run whenever `products.json` changes: `python3 generate_docs.py`
 
 ### Content structure
@@ -93,4 +94,5 @@ Deployed as a **Cloudflare Worker** (not Pages) via OpenNext:
 - Icons and share image: `public/favicon.ico`, `favicon.png`, `apple-touch-icon.png`, `og-image.png`, set in `app/layout.tsx` and the docs page metadata
 - Teal text uses `--color-fd-primary` (`#0b7480` light, `#2cc5d4` dark) because `#0FABBB` is too pale to read on white; keep `#0FABBB` (`--color-primary`) for accents
 - Dark mode: `.dark {}` block in `app/globals.css` overrides all Fumadocs `--color-fd-*` CSS variables
-- Image handling: `mdx-components.tsx` `img` handler supports both `string` URLs and Next.js `StaticImport` objects (fumadocs-mdx processes local images as StaticImport); never return `null` for non-string src
+- Image handling: content links to `/images/*.png`; `mdx-components.tsx` and `product-cards.tsx` show the WebP copy through `lib/web-images.ts`. Keep the PNGs at their addresses: the Pro frontend and the MCP server link to them. `useImport: false` in `source.config.ts` stops the build from bundling a second copy of every PNG
+- Caching: `public/_headers` lets browsers keep `/_next/static/*` and `/images-web/*` for a year, which is safe because those file names contain a content hash

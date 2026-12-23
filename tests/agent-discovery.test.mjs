@@ -83,6 +83,19 @@ try {
     await get(to);
   }
 
+  // Pages show the small WebP copies; the original PNGs stay for other apps and agents.
+  for (const page of ['/docs/products/switches/tac-f', '/docs/products/panels']) {
+    const html = await (await get(page)).text();
+    const photos = [...html.matchAll(/<img[^>]*?src="([^"]*\/images[^"]*)"/g)].map((match) => match[1]);
+    assert.ok(photos.length > 0, `${page} shows photos`);
+    for (const photo of photos) {
+      assert.match(photo, /^\/images-web\/.*\.webp$/);
+      assert.equal((await get(photo)).headers.get('content-type'), 'image/webp');
+    }
+  }
+  assert.match(await (await get('/docs/products/switches/tac-f')).text(), /<img[^>]*fetchPriority="high"[^>]*images-web/i);
+  assert.equal((await get('/images/TAC%20Fan%20Speed%20Controller.png')).headers.get('content-type'), 'image/png');
+
   // Logo, icons, share image and photos named in the HTML must all exist.
   for (const path of ['/docs/products', '/docs/products/panels/toq-4t', '/docs/products/gateways']) {
     const html = await (await get(path)).text();

@@ -1,0 +1,506 @@
+{
+  "1 Channel Zigbee Retrofit Relay (40A).png": {
+    "sha256": "1feb12bdc966dacf752c5cfb944bb4115eb6666f6127797f08aa7bdb6323c8b2",
+    "width": 800,
+    "height": 800,
+    "thumb": "1-channel-zigbee-retrofit-relay-40a-thumb-007088f508.webp",
+    "page": "1-channel-zigbee-retrofit-relay-40a-page-007088f508.webp",
+    "zoom": "1-channel-zigbee-retrofit-relay-40a-zoom-007088f508.webp"
+  },
+  "10 Inch Touch Control Panel.png": {
+    "sha256": "3dbe090149e405da52eede2a516d5d7e953f1dbd2b018e116f904c9a57b37c45",
+    "width": 720,
+    "height": 720,
+    "thumb": "10-inch-touch-control-panel-thumb-25745ecc06.webp",
+    "page": "10-inch-touch-control-panel-page-25745ecc06.webp",
+    "zoom": "10-inch-touch-control-panel-zoom-25745ecc06.webp"
+  },
+  "4 Inch Touch Control Panel.png": {
+    "sha256": "27f3fb0858c2c4d439cf1ec2bbe61d306c7d689759dc981d45722cb29de91196",
+    "width": 800,
+    "height": 800,
+    "thumb": "4-inch-touch-control-panel-thumb-5ff47aecfd.webp",
+    "page": "4-inch-touch-control-panel-page-5ff47aecfd.webp",
+    "zoom": "4-inch-touch-control-panel-zoom-5ff47aecfd.webp"
+  },
+  "Analog 0-10V Zigbee Dimmer.png": {
+    "sha256": "3c6f4bad24d08f3c687d6f80b42a7a4b0da7534bf895bd6706bdd867894e31ab",
+    "width": 800,
+    "height": 800,
+    "thumb": "analog-0-10v-zigbee-dimmer-thumb-d1a7627909.webp",
+    "page": "analog-0-10v-zigbee-dimmer-page-d1a7627909.webp",
+    "zoom": "analog-0-10v-zigbee-dimmer-zoom-d1a7627909.webp"
+  },
+  "Convergia.png": {
+    "sha256": "9c89b659848899a41299c0aab33acf10a7dbd66ad76d0d8b5b185edd6cbff5e3",
+    "width": 800,
+    "height": 800,
+    "thumb": "convergia-thumb-658164e334.webp",
+    "page": "convergia-page-658164e334.webp",
+    "zoom": "convergia-zoom-658164e334.webp"
+  },
+  "IR Blaster with Analog Screen.png": {
+    "sha256": "7da71553918f60495345a6d34356f7f9a5e9c11da8344641398306b3ca601766",
+    "width": 800,
+    "height": 800,
+    "thumb": "ir-blaster-with-analog-screen-thumb-4483f1dcce.webp",
+    "page": "ir-blaster-with-analog-screen-page-4483f1dcce.webp",
+    "zoom": "ir-blaster-with-analog-screen-zoom-4483f1dcce.webp"
+  },
+  "LED Controller (CCT).png": {
+    "sha256": "76e49146e25e4f8cbc22fa8ceba0bd6b5d96a3f2593e6bcf558302647c2ddc9f",
+    "width": 800,
+    "height": 800,
+    "thumb": "led-controller-cct-thumb-f130bdb31a.webp",
+    "page": "led-controller-cct-page-f130bdb31a.webp",
+    "zoom": "led-controller-cct-zoom-f130bdb31a.webp"
+  },
+  "LED Controller (RGBW).png": {
+    "sha256": "2c1b00bb805973b00b8aa8f91398d3a680c1a3ac408e14e85cbec6158502f031",
+    "width": 800,
+    "height": 800,
+    "thumb": "led-controller-rgbw-thumb-e17b1de56d.webp",
+    "page": "led-controller-rgbw-page-e17b1de56d.webp",
+    "zoom": "led-controller-rgbw-zoom-e17b1de56d.webp"
+  },
+  "Retrofit Dimmer.png": {
+    "sha256": "eaeacebd0480aff4f11d636be6650d285a324c47a1a35ea1f34deb399c5b5cc1",
+    "width": 800,
+    "height": 800,
+    "thumb": "retrofit-dimmer-thumb-397085a598.webp",
+    "page": "retrofit-dimmer-page-397085a598.webp",
+    "zoom": "retrofit-dimmer-zoom-397085a598.webp"
+  },
+  "Retrofit Relay.png": {
+    "sha256": "8d03262b9e98c5b5346fa56eb4dd2e40ca78423a43519ed1ba5baf0073a3e115",
+    "width": 800,
+    "height": 800,
+    "thumb": "retrofit-relay-thumb-d6a2bea0a7.webp",
+    "page": "retrofit-relay-page-d6a2bea0a7.webp",
+    "zoom": "retrofit-relay-zoom-d6a2bea0a7.webp"
+  },
+  "TAC 1 Gang - Gold.png": {
+    "sha256": "eb43ecccdf0a933de3f1232b70cd85ccc507984ca7224da5c164430a6797d7d4",
+    "width": 800,
+    "height": 800,
+    "thumb": "tac-1-gang-gold-thumb-d4a36d5b93.webp",
+    "page": "tac-1-gang-gold-page-d4a36d5b93.webp",
+    "zoom": "tac-1-gang-gold-zoom-d4a36d5b93.webp"
+  },
+  "TAC 1 Gang - Grey.png": {
+    "sha256": "fe63715111c666ab8b79efdc0d5ec68f28273b70d75af0c072012639aa4cd42d",
+    "width": 800,
+    "height": 800,
+    "thumb": "tac-1-gang-grey-thumb-1b03fcbbe0.webp",
+    "page": "tac-1-gang-grey-page-1b03fcbbe0.webp",
+    "zoom": "tac-1-gang-grey-zoom-1b03fcbbe0.webp"
+  },
+  "TAC 1 Gang - White.png": {
+    "sha256": "38bd139d51203c13af01ceb2b5682c3378fc43c1b2c65b02b26ac13570e7ba14",
+    "width": 800,
+    "height": 800,
+    "thumb": "tac-1-gang-white-thumb-6fdf3c81c7.webp",
+    "page": "tac-1-gang-white-page-6fdf3c81c7.webp",
+    "zoom": "tac-1-gang-white-zoom-6fdf3c81c7.webp"
+  },
+  "TAC 2 Gang - Gold.png": {
+    "sha256": "a34c1c2572d6478f0758f4b212c0d2df9f13fe2210bedb99ebc37a9ce5f8f585",
+    "width": 800,
+    "height": 800,
+    "thumb": "tac-2-gang-gold-thumb-3bb50def59.webp",
+    "page": "tac-2-gang-gold-page-3bb50def59.webp",
+    "zoom": "tac-2-gang-gold-zoom-3bb50def59.webp"
+  },
+  "TAC 2 Gang - Grey.png": {
+    "sha256": "df46d6873b643433ebc06dcd0afa415c0fc272646881f929c8d3f0fc66f0c664",
+    "width": 800,
+    "height": 800,
+    "thumb": "tac-2-gang-grey-thumb-d5495bbbc4.webp",
+    "page": "tac-2-gang-grey-page-d5495bbbc4.webp",
+    "zoom": "tac-2-gang-grey-zoom-d5495bbbc4.webp"
+  },
+  "TAC 2 Gang - White.png": {
+    "sha256": "5ac209b5ab23c3b40d88fea83649f25b3675a0964668b96c9f71a7fa4c8ef013",
+    "width": 800,
+    "height": 800,
+    "thumb": "tac-2-gang-white-thumb-cb121b4072.webp",
+    "page": "tac-2-gang-white-page-cb121b4072.webp",
+    "zoom": "tac-2-gang-white-zoom-cb121b4072.webp"
+  },
+  "TAC 3 Gang - Gold.png": {
+    "sha256": "75f929fa155bd9edd4ffb49974f2f8b772b763ec775700ab2e27791ddbe5713f",
+    "width": 800,
+    "height": 800,
+    "thumb": "tac-3-gang-gold-thumb-a01283a117.webp",
+    "page": "tac-3-gang-gold-page-a01283a117.webp",
+    "zoom": "tac-3-gang-gold-zoom-a01283a117.webp"
+  },
+  "TAC 3 Gang - Grey.png": {
+    "sha256": "a5dc499243f7167e9045c7205f07ee31038ea3839219b14f9d51381604aec801",
+    "width": 800,
+    "height": 800,
+    "thumb": "tac-3-gang-grey-thumb-a8f4db9dda.webp",
+    "page": "tac-3-gang-grey-page-a8f4db9dda.webp",
+    "zoom": "tac-3-gang-grey-zoom-a8f4db9dda.webp"
+  },
+  "TAC 3 Gang - White.png": {
+    "sha256": "0307e73e5f9b2bc62897fca1216d295718d4cef673ddd0a4380a2c74810e6705",
+    "width": 800,
+    "height": 800,
+    "thumb": "tac-3-gang-white-thumb-12b796b13d.webp",
+    "page": "tac-3-gang-white-page-12b796b13d.webp",
+    "zoom": "tac-3-gang-white-zoom-12b796b13d.webp"
+  },
+  "TAC 4 Gang 6 Scene Switch - Gold.png": {
+    "sha256": "02fd41d2f85ffd2652538e937d6c3485ed4bdb0f02e08efa63d6cfda5706c4cf",
+    "width": 800,
+    "height": 800,
+    "thumb": "tac-4-gang-6-scene-switch-gold-thumb-da4d4c819a.webp",
+    "page": "tac-4-gang-6-scene-switch-gold-page-da4d4c819a.webp",
+    "zoom": "tac-4-gang-6-scene-switch-gold-zoom-da4d4c819a.webp"
+  },
+  "TAC 4 Gang 6 Scene Switch - Grey.png": {
+    "sha256": "d5f10d726d24f8c070c6b3233115a2c21588940505ea212923d4be21bcf2a8d5",
+    "width": 800,
+    "height": 800,
+    "thumb": "tac-4-gang-6-scene-switch-grey-thumb-60c15b90ec.webp",
+    "page": "tac-4-gang-6-scene-switch-grey-page-60c15b90ec.webp",
+    "zoom": "tac-4-gang-6-scene-switch-grey-zoom-60c15b90ec.webp"
+  },
+  "TAC 4 Gang 6 Scene Switch - White.png": {
+    "sha256": "7a20eb0abcc6d8c2bf49a853904fc2cfac6297b6d376e9d4d3018bf7b8820bf0",
+    "width": 800,
+    "height": 800,
+    "thumb": "tac-4-gang-6-scene-switch-white-thumb-ea734a560f.webp",
+    "page": "tac-4-gang-6-scene-switch-white-page-ea734a560f.webp",
+    "zoom": "tac-4-gang-6-scene-switch-white-zoom-ea734a560f.webp"
+  },
+  "TAC 6 Scene Switch - Gold.png": {
+    "sha256": "a1604297938a518f82b5a868f8e984b261629f5c059ba477c28a4988273dc3b7",
+    "width": 800,
+    "height": 800,
+    "thumb": "tac-6-scene-switch-gold-thumb-a8ffc31c35.webp",
+    "page": "tac-6-scene-switch-gold-page-a8ffc31c35.webp",
+    "zoom": "tac-6-scene-switch-gold-zoom-a8ffc31c35.webp"
+  },
+  "TAC 6 Scene Switch - Grey.png": {
+    "sha256": "c02e1ad8c265935beeac91678f802b0cd0f8e1bfa38f1bd477284cb36c31d3bd",
+    "width": 800,
+    "height": 800,
+    "thumb": "tac-6-scene-switch-grey-thumb-513cd08409.webp",
+    "page": "tac-6-scene-switch-grey-page-513cd08409.webp",
+    "zoom": "tac-6-scene-switch-grey-zoom-513cd08409.webp"
+  },
+  "TAC 6 Scene Switch - White.png": {
+    "sha256": "aaeeb4ae6d163eda8a052ec55ac371fcfc8a1ffd38554f7a462b7cabe5fbd545",
+    "width": 800,
+    "height": 800,
+    "thumb": "tac-6-scene-switch-white-thumb-c1d0458a9d.webp",
+    "page": "tac-6-scene-switch-white-page-c1d0458a9d.webp",
+    "zoom": "tac-6-scene-switch-white-zoom-c1d0458a9d.webp"
+  },
+  "TAC Curtain Switch - Gold.png": {
+    "sha256": "e497b246c336085ec4c08ddbbdde6810ea964c3b71db5b94bffcdf7a1ddf1d0e",
+    "width": 800,
+    "height": 800,
+    "thumb": "tac-curtain-switch-gold-thumb-238d922c19.webp",
+    "page": "tac-curtain-switch-gold-page-238d922c19.webp",
+    "zoom": "tac-curtain-switch-gold-zoom-238d922c19.webp"
+  },
+  "TAC Curtain Switch - Grey.png": {
+    "sha256": "73cfa74089999473b86a2273693eaf73d5cd2101b5da3797eae01a262d71d4c1",
+    "width": 800,
+    "height": 800,
+    "thumb": "tac-curtain-switch-grey-thumb-9a7227f1a2.webp",
+    "page": "tac-curtain-switch-grey-page-9a7227f1a2.webp",
+    "zoom": "tac-curtain-switch-grey-zoom-9a7227f1a2.webp"
+  },
+  "TAC Curtain Switch - White.png": {
+    "sha256": "694760cc25d260f82bef6e3e305f78f31c92656dc9119dfe2947a715b84be794",
+    "width": 800,
+    "height": 800,
+    "thumb": "tac-curtain-switch-white-thumb-8af23af944.webp",
+    "page": "tac-curtain-switch-white-page-8af23af944.webp",
+    "zoom": "tac-curtain-switch-white-zoom-8af23af944.webp"
+  },
+  "TAC D1 Series Overview.png": {
+    "sha256": "a2baa93a620c6e2d1928cf6c8b7104afa5c8adbc5c57629c928ef87b745657ac",
+    "width": 800,
+    "height": 683,
+    "thumb": "tac-d1-series-overview-thumb-cadd4acdf3.webp",
+    "page": "tac-d1-series-overview-page-cadd4acdf3.webp",
+    "zoom": "tac-d1-series-overview-zoom-cadd4acdf3.webp"
+  },
+  "TAC Fan Speed Controller.png": {
+    "sha256": "a93b02776c1a5227b1d56c1ddde44d632a84185d49cf64a68c8b805582e760cc",
+    "width": 800,
+    "height": 800,
+    "thumb": "tac-fan-speed-controller-thumb-10cf76674d.webp",
+    "page": "tac-fan-speed-controller-page-10cf76674d.webp",
+    "zoom": "tac-fan-speed-controller-zoom-10cf76674d.webp"
+  },
+  "TAC Heavy Load Switch - Gold.png": {
+    "sha256": "819592876b53c1f32f72c52f1c6728c4a7929459ebf27d3e969030e7b6d4991f",
+    "width": 800,
+    "height": 800,
+    "thumb": "tac-heavy-load-switch-gold-thumb-b0d12074a1.webp",
+    "page": "tac-heavy-load-switch-gold-page-b0d12074a1.webp",
+    "zoom": "tac-heavy-load-switch-gold-zoom-b0d12074a1.webp"
+  },
+  "TAC Heavy Load Switch - Grey.png": {
+    "sha256": "303ca73ed30781c7a509fad9f808eac9dc4e2ffd0c1b37bfa640d8fed83ca222",
+    "width": 800,
+    "height": 800,
+    "thumb": "tac-heavy-load-switch-grey-thumb-1bc5cbdcb0.webp",
+    "page": "tac-heavy-load-switch-grey-page-1bc5cbdcb0.webp",
+    "zoom": "tac-heavy-load-switch-grey-zoom-1bc5cbdcb0.webp"
+  },
+  "TAC Heavy Load Switch - White.png": {
+    "sha256": "97cbd9fe44bdbce3ebfe8aef00618c833cf0ee641afb40d0892fa07b9b4f1586",
+    "width": 800,
+    "height": 800,
+    "thumb": "tac-heavy-load-switch-white-thumb-4d8da986c5.webp",
+    "page": "tac-heavy-load-switch-white-page-4d8da986c5.webp",
+    "zoom": "tac-heavy-load-switch-white-zoom-4d8da986c5.webp"
+  },
+  "TAC Overview - Gold.png": {
+    "sha256": "a1604297938a518f82b5a868f8e984b261629f5c059ba477c28a4988273dc3b7",
+    "width": 800,
+    "height": 800,
+    "thumb": "tac-overview-gold-thumb-a8ffc31c35.webp",
+    "page": "tac-overview-gold-page-a8ffc31c35.webp",
+    "zoom": "tac-overview-gold-zoom-a8ffc31c35.webp"
+  },
+  "TAC Overview - Grey.png": {
+    "sha256": "c02e1ad8c265935beeac91678f802b0cd0f8e1bfa38f1bd477284cb36c31d3bd",
+    "width": 800,
+    "height": 800,
+    "thumb": "tac-overview-grey-thumb-513cd08409.webp",
+    "page": "tac-overview-grey-page-513cd08409.webp",
+    "zoom": "tac-overview-grey-zoom-513cd08409.webp"
+  },
+  "TAC Overview - White.png": {
+    "sha256": "aaeeb4ae6d163eda8a052ec55ac371fcfc8a1ffd38554f7a462b7cabe5fbd545",
+    "width": 800,
+    "height": 800,
+    "thumb": "tac-overview-white-thumb-c1d0458a9d.webp",
+    "page": "tac-overview-white-page-c1d0458a9d.webp",
+    "zoom": "tac-overview-white-zoom-c1d0458a9d.webp"
+  },
+  "TAC Remote Control - Gold.png": {
+    "sha256": "1b6efa4a20764b1bc0e6558fa0c90478dfddf2eb532acefd31037416c8e85112",
+    "width": 800,
+    "height": 450,
+    "thumb": "tac-remote-control-gold-thumb-631ba31828.webp",
+    "page": "tac-remote-control-gold-page-631ba31828.webp",
+    "zoom": "tac-remote-control-gold-zoom-631ba31828.webp"
+  },
+  "TAC Remote Control - Green.png": {
+    "sha256": "35e7aab0c640e083c171a171fe52c9f222aaacc3fb7958bfc313f7d8970a77bb",
+    "width": 800,
+    "height": 450,
+    "thumb": "tac-remote-control-green-thumb-9aedc4e93a.webp",
+    "page": "tac-remote-control-green-page-9aedc4e93a.webp",
+    "zoom": "tac-remote-control-green-zoom-9aedc4e93a.webp"
+  },
+  "TAC Remote Control - Grey.png": {
+    "sha256": "47392413784fe263a3954b207aa3826d0fef41e4d3f06bc8e077567f3ee45333",
+    "width": 800,
+    "height": 450,
+    "thumb": "tac-remote-control-grey-thumb-f9a47586a0.webp",
+    "page": "tac-remote-control-grey-page-f9a47586a0.webp",
+    "zoom": "tac-remote-control-grey-zoom-f9a47586a0.webp"
+  },
+  "TAC Remote Control - Red.png": {
+    "sha256": "f9442eb4847464f1a7a1720aa8a8008cb5e3fb4fc93dd8df312b97c25877523e",
+    "width": 800,
+    "height": 450,
+    "thumb": "tac-remote-control-red-thumb-15d8fb2ad6.webp",
+    "page": "tac-remote-control-red-page-15d8fb2ad6.webp",
+    "zoom": "tac-remote-control-red-zoom-15d8fb2ad6.webp"
+  },
+  "TAC Scene Switch with Remote - Gold.png": {
+    "sha256": "9c4424e9d935bf3c04e5711bedff25f7bc75bd3c95502cb001d596245749647f",
+    "width": 800,
+    "height": 450,
+    "thumb": "tac-scene-switch-with-remote-gold-thumb-ed4604612d.webp",
+    "page": "tac-scene-switch-with-remote-gold-page-ed4604612d.webp",
+    "zoom": "tac-scene-switch-with-remote-gold-zoom-ed4604612d.webp"
+  },
+  "TAC Scene Switch with Remote - Grey.png": {
+    "sha256": "69d6d0c4c8d0fb6f4146dc46a4e4816e7376e5244e7c0a5231056b9671f29cd4",
+    "width": 800,
+    "height": 450,
+    "thumb": "tac-scene-switch-with-remote-grey-thumb-2892d0509b.webp",
+    "page": "tac-scene-switch-with-remote-grey-page-2892d0509b.webp",
+    "zoom": "tac-scene-switch-with-remote-grey-zoom-2892d0509b.webp"
+  },
+  "TAC Scene Switch with Remote - White.png": {
+    "sha256": "c01aac486fef38039b4471c39346929279f5925683958ff7c7fb9d960bd34faf",
+    "width": 800,
+    "height": 450,
+    "thumb": "tac-scene-switch-with-remote-white-thumb-44d5fbb010.webp",
+    "page": "tac-scene-switch-with-remote-white-page-44d5fbb010.webp",
+    "zoom": "tac-scene-switch-with-remote-white-zoom-44d5fbb010.webp"
+  },
+  "TOQ - Black.png": {
+    "sha256": "1023b60f72a3e32f0afd7d572b4db8d9ecffcac59cac0325a8173c8cfc9f56c9",
+    "width": 800,
+    "height": 800,
+    "thumb": "toq-black-thumb-3aacd91cce.webp",
+    "page": "toq-black-page-3aacd91cce.webp",
+    "zoom": "toq-black-zoom-3aacd91cce.webp"
+  },
+  "TOQ - Grey.png": {
+    "sha256": "cbc45968ead8bef7e42569ea0decc10517724d7e01d1c6b83bab3ac87e2ad4d5",
+    "width": 800,
+    "height": 472,
+    "thumb": "toq-grey-thumb-378bc1dddb.webp",
+    "page": "toq-grey-page-378bc1dddb.webp",
+    "zoom": "toq-grey-zoom-378bc1dddb.webp"
+  },
+  "TOQ 10 Button Panel - Black.png": {
+    "sha256": "0a5335ed021b5b5ee63184bba4168609b8f8ceda5a875c9def5e496ce07323f4",
+    "width": 800,
+    "height": 692,
+    "thumb": "toq-10-button-panel-black-thumb-2866d32eff.webp",
+    "page": "toq-10-button-panel-black-page-2866d32eff.webp",
+    "zoom": "toq-10-button-panel-black-zoom-2866d32eff.webp"
+  },
+  "TOQ 4T - Black Gold.png": {
+    "sha256": "1c48804477e1f5c9b415cd4975c8cc3d6abc74ab5b05748d849c7bbc1ebb6e75",
+    "width": 800,
+    "height": 800,
+    "thumb": "toq-4t-black-gold-thumb-a16ee43842.webp",
+    "page": "toq-4t-black-gold-page-a16ee43842.webp",
+    "zoom": "toq-4t-black-gold-zoom-a16ee43842.webp"
+  },
+  "TOQ 8T - Black Gold.png": {
+    "sha256": "ca1c9d0154b2ff993e9435f638781b6c979c809fdfa95395f8ba8fd1499fcd9e",
+    "width": 800,
+    "height": 800,
+    "thumb": "toq-8t-black-gold-thumb-eea0e08272.webp",
+    "page": "toq-8t-black-gold-page-eea0e08272.webp",
+    "zoom": "toq-8t-black-gold-zoom-eea0e08272.webp"
+  },
+  "TOQ Dual Fan Control with Socket - Black Gold.png": {
+    "sha256": "1d1263f1549b0cc2f09355b1ce8e8804de01be2a4dc5f282a70381838b03d44a",
+    "width": 800,
+    "height": 800,
+    "thumb": "toq-dual-fan-control-with-socket-black-gold-thumb-7c5acf3596.webp",
+    "page": "toq-dual-fan-control-with-socket-black-gold-page-7c5acf3596.webp",
+    "zoom": "toq-dual-fan-control-with-socket-black-gold-zoom-7c5acf3596.webp"
+  },
+  "TOQ Fan Control with Socket - White.png": {
+    "sha256": "41b5a8894e37b2f2739e6d525245cfffdb5bdb56ac90cd505109bc8e4892bdf6",
+    "width": 800,
+    "height": 800,
+    "thumb": "toq-fan-control-with-socket-white-thumb-cc196bbbfe.webp",
+    "page": "toq-fan-control-with-socket-white-page-cc196bbbfe.webp",
+    "zoom": "toq-fan-control-with-socket-white-zoom-cc196bbbfe.webp"
+  },
+  "TOQ Fan Light Control with Socket - Black Gold.png": {
+    "sha256": "f7eee78d981e0e036defab28614ed9a02bee7bcc9d2fe168057dc0cd4126dc62",
+    "width": 800,
+    "height": 800,
+    "thumb": "toq-fan-light-control-with-socket-black-gold-thumb-7499ddecdf.webp",
+    "page": "toq-fan-light-control-with-socket-black-gold-page-7499ddecdf.webp",
+    "zoom": "toq-fan-light-control-with-socket-black-gold-zoom-7499ddecdf.webp"
+  },
+  "TOQ Overview.png": {
+    "sha256": "946938abbddac02b3e929100ecc170a9c1dcb1d243d2d074c77eea6e675fe0a0",
+    "width": 800,
+    "height": 800,
+    "thumb": "toq-overview-thumb-eafd553ffc.webp",
+    "page": "toq-overview-page-eafd553ffc.webp",
+    "zoom": "toq-overview-zoom-eafd553ffc.webp"
+  },
+  "Zigbee Contact Sensor.png": {
+    "sha256": "a311a326da4327dd68cb9d5445c8458dcef0b4e84b02160211bb51d4b6c290a0",
+    "width": 640,
+    "height": 640,
+    "thumb": "zigbee-contact-sensor-thumb-0a9a9c10f7.webp",
+    "page": "zigbee-contact-sensor-page-0a9a9c10f7.webp",
+    "zoom": "zigbee-contact-sensor-zoom-0a9a9c10f7.webp"
+  },
+  "Zigbee DALI Gateway.png": {
+    "sha256": "2f0556f5c818a14c7ea3a94d62c69ce66900a5c681ce81b350e3513a02ff33d8",
+    "width": 800,
+    "height": 800,
+    "thumb": "zigbee-dali-gateway-thumb-d954ec60cd.webp",
+    "page": "zigbee-dali-gateway-page-d954ec60cd.webp",
+    "zoom": "zigbee-dali-gateway-zoom-d954ec60cd.webp"
+  },
+  "Zigbee Gateway (Matter).png": {
+    "sha256": "f0051afd05f17339d1725dee05e5bd666d7fe9b570b45a9fed7e64616b55e826",
+    "width": 800,
+    "height": 800,
+    "thumb": "zigbee-gateway-matter-thumb-2fe03d8dc2.webp",
+    "page": "zigbee-gateway-matter-page-2fe03d8dc2.webp",
+    "zoom": "zigbee-gateway-matter-zoom-2fe03d8dc2.webp"
+  },
+  "Zigbee Gateway (Wired).png": {
+    "sha256": "e411805b4c77b38dfd5ced06b82281d4b12b2f60408bf77f40f93db477d269d4",
+    "width": 800,
+    "height": 800,
+    "thumb": "zigbee-gateway-wired-thumb-bc0b663f33.webp",
+    "page": "zigbee-gateway-wired-page-bc0b663f33.webp",
+    "zoom": "zigbee-gateway-wired-zoom-bc0b663f33.webp"
+  },
+  "Zigbee Motion Sensor.png": {
+    "sha256": "fdaa96acb9d39618bf823b02e75905bc2ab2c1d1a8aedc7f7e09048f939e47ee",
+    "width": 800,
+    "height": 800,
+    "thumb": "zigbee-motion-sensor-thumb-4d93509719.webp",
+    "page": "zigbee-motion-sensor-page-4d93509719.webp",
+    "zoom": "zigbee-motion-sensor-zoom-4d93509719.webp"
+  },
+  "Zigbee Shutter Module.png": {
+    "sha256": "9834fa2782323f86d689e7803d9eabff141981b53263e734e8b360ada0bc54ac",
+    "width": 800,
+    "height": 800,
+    "thumb": "zigbee-shutter-module-thumb-bac8c9ad8d.webp",
+    "page": "zigbee-shutter-module-page-bac8c9ad8d.webp",
+    "zoom": "zigbee-shutter-module-zoom-bac8c9ad8d.webp"
+  },
+  "Zigbee VRV Gateway.png": {
+    "sha256": "072a0aecd11f9cc452f808e42b4ae8142872030c62a6379f1335992c48621917",
+    "width": 800,
+    "height": 800,
+    "thumb": "zigbee-vrv-gateway-thumb-fb89737a3e.webp",
+    "page": "zigbee-vrv-gateway-page-fb89737a3e.webp",
+    "zoom": "zigbee-vrv-gateway-zoom-fb89737a3e.webp"
+  },
+  "Zigbee Vibration Sensor.png": {
+    "sha256": "bcb400dad89428265d39edd2f3912426feb98ece9ae3097a98dc707bffd932ce",
+    "width": 800,
+    "height": 800,
+    "thumb": "zigbee-vibration-sensor-thumb-6eda938fc2.webp",
+    "page": "zigbee-vibration-sensor-page-6eda938fc2.webp",
+    "zoom": "zigbee-vibration-sensor-zoom-6eda938fc2.webp"
+  },
+  "Zigbee mmWave Sensor (Ceiling Mounted).png": {
+    "sha256": "cbe8befde37e019726fbec7b5d6a5fd57efdafcf80151a9543679cb7be827a58",
+    "width": 800,
+    "height": 800,
+    "thumb": "zigbee-mmwave-sensor-ceiling-mounted-thumb-389ad094c7.webp",
+    "page": "zigbee-mmwave-sensor-ceiling-mounted-page-389ad094c7.webp",
+    "zoom": "zigbee-mmwave-sensor-ceiling-mounted-zoom-389ad094c7.webp"
+  },
+  "Zigbee mmWave Sensor (USB).png": {
+    "sha256": "d3f385f662ba93774f708b23a0d3f146f1aab2efec4053e320b1b1217f8d32b3",
+    "width": 800,
+    "height": 800,
+    "thumb": "zigbee-mmwave-sensor-usb-thumb-f015494d63.webp",
+    "page": "zigbee-mmwave-sensor-usb-page-f015494d63.webp",
+    "zoom": "zigbee-mmwave-sensor-usb-zoom-f015494d63.webp"
+  },
+  "placeholder-photography-pending.png": {
+    "sha256": "9d66dc1b7ed774599cd72b99f65324f2ae42ed0f71e5e9fe16d2d63d159e2428",
+    "width": 800,
+    "height": 800,
+    "thumb": "placeholder-photography-pending-thumb-becc3a8b9e.webp",
+    "page": "placeholder-photography-pending-page-becc3a8b9e.webp",
+    "zoom": "placeholder-photography-pending-zoom-becc3a8b9e.webp"
+  }
+}

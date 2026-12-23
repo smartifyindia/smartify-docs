@@ -1,4 +1,5 @@
 """Product, category and landing page structure, checked on the generator and on the committed pages."""
+import hashlib
 import json
 import re
 import sys
@@ -81,6 +82,15 @@ class CommittedPages(unittest.TestCase):
         for path in (DOCS / "products").rglob("index.mdx"):
             for image in re.findall(r'image="/images/([^"]+)"', path.read_text()):
                 self.assertTrue((ROOT / "public/images" / image.replace("%20", " ")).is_file(), image)
+
+    def test_every_photo_has_current_small_copies(self):
+        """A photo added or replaced without `npm run images` would load slowly or show the old one."""
+        manifest = json.loads((ROOT / "lib/web-images.json").read_text())
+        photos = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (ROOT / "public/images").glob("*.png")}
+        self.assertEqual({name: entry["sha256"] for name, entry in manifest.items()}, photos)
+        for name, entry in manifest.items():
+            for size, limit in (("thumb", 15_000), ("page", 60_000), ("zoom", 120_000)):
+                self.assertLess((ROOT / "public/images-web" / entry[size]).stat().st_size, limit, f"{name} {size}")
 
     def test_sidebar_does_not_repeat_the_category_as_its_first_page(self):
         for path in (DOCS / "products").glob("*/meta.json"):

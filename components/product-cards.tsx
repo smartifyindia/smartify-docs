@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import Link from 'fumadocs-core/link';
+import { webImage } from '@/lib/web-images';
 
 /** Photo and key facts at the top of a product page. Layout lives in globals.css. */
 export function ProductHeader({ children }: { children: ReactNode }) {
@@ -25,7 +26,7 @@ export function ProductCard({ href, title, image, children }: {
       <span className="flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-lg border bg-white">
         {image && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={image} alt="" loading="lazy" className="size-full object-contain p-1" />
+          <img src={webImage(image)?.thumb ?? image} alt="" loading="lazy" className="size-full object-contain p-1" />
         )}
       </span>
       <span className="min-w-0">

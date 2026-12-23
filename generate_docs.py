@@ -8,6 +8,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 from pathlib import Path
 from collections import Counter
 
@@ -1463,6 +1464,11 @@ def copy_images(src: Path, dest_dir: Path) -> tuple[int, int]:
     return count, skipped
 
 
+def make_web_images() -> None:
+    """Refresh public/images-web and lib/web-images.json from public/images."""
+    subprocess.run(["node", str(Path(__file__).parent / "scripts" / "web-images.mjs")], check=True)
+
+
 def normalize_known_catalog_discrepancies(product: dict) -> dict:
     """Preserve the verified IMS 609 correction until the catalog is updated."""
     if product.get("sku") != "38676065011":
@@ -1578,6 +1584,9 @@ def main():
     PUBLIC_IMAGES.mkdir(parents=True, exist_ok=True)
     count, skipped = copy_images(IMAGES_SRC, PUBLIC_IMAGES)
     print(f"  ✓ {count} images copied to public/images/" + (f" ({skipped} skipped)" if skipped else ""))
+
+    print("\nMaking small WebP copies for the pages…")
+    make_web_images()
 
     print("\n✅ Done! Run `npm install && npm run dev` to start the site.")
 
