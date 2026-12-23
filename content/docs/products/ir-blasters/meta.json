@@ -1,9 +1,8 @@
 {
   "title": "IR Blasters",
   "pages": [
-    "index",
-    "ir-blaster-w--analog-screen-temp-and-humidity-sensor-wifi",
     "ir-blaster-wifi",
+    "ir-blaster-w--analog-screen-temp-and-humidity-sensor-wifi",
     "irplusrf-blaster-wifi"
   ]
 }

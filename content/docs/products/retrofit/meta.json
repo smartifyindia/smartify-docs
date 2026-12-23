@@ -1,15 +1,14 @@
 {
   "title": "Retrofit Relays & Dimmers",
   "pages": [
-    "index",
     "1-channel-zigbee-retrofit-dimmer",
+    "2-channel-zigbee-retrofit-dimmer",
+    "analog-0-10v-zigbee-dimmer",
     "1-channel-zigbee-retrofit-relay",
     "1-channel-zigbee-retrofit-relay-40a",
-    "2-channel-zigbee-retrofit-dimmer",
     "2-channel-zigbee-retrofit-relay",
-    "analog-0-10v-zigbee-dimmer",
+    "zigbee-shutter-module",
     "led-controller-cv-dimmer",
-    "tac-sh",
-    "zigbee-shutter-module"
+    "tac-sh"
   ]
 }

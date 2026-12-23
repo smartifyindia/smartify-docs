@@ -1,4 +1,11 @@
-import { source } from '@/lib/source';
-import { createFromSource } from 'fumadocs-core/search/server';
+import { searchDocs } from '@/lib/search';
 
-export const { GET } = createFromSource(source);
+export async function GET(request: Request) {
+  const params = new URL(request.url).searchParams;
+  const query = params.get('query');
+  if (!query) return Response.json([]);
+  return Response.json(await searchDocs(query, {
+    tag: params.get('tag')?.split(','),
+    locale: params.get('locale') ?? undefined,
+  }));
+}

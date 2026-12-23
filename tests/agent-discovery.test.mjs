@@ -53,6 +53,49 @@ try {
   assert.ok(spec.paths['/api/search'].get);
   const results = await (await get('/api/search?query=zigbee')).json();
   assert.ok(results.length > 0);
+
+  // A product name must lead to that product's page, not only to rows that mention it.
+  const search = async (query) => (await get(`/api/search?query=${encodeURIComponent(query)}`)).json();
+  for (const [query, url] of [
+    ['toq 4t', '/docs/products/panels/toq-4t'],
+    ['TOQ4T', '/docs/products/panels/toq-4t'],
+    ['toq 10t', '/docs/products/panels/toq-10t'],
+    ['tac 4 wiring', '/docs/products/switches/tac-4'],
+    ['pairing', '/docs/for-installers/pairing-and-reset'],
+    ['factory reset', '/docs/for-installers/pairing-and-reset'],
+  ]) assert.equal((await search(query))[0]?.url, url, query);
+  assert.ok((await search('4 gang')).slice(0, 4).some((result) => result.url === '/docs/products/switches/tac-4'));
+  assert.ok((await search('toq 8t reset')).slice(0, 5).some((result) => result.url === '/docs/for-installers/pairing-and-reset#toq-panels'));
+  assert.deepEqual(await search('zzqqxxyy'), []);
+
+  // Older addresses must land on a page that exists, in one hop.
+  for (const [from, to] of [
+    ['/gateways', '/docs/products/gateways'],
+    ['/gateways/convergia', '/docs/products/gateways/convergia'],
+    ['/docs/panels/toq-4t', '/docs/products/panels/toq-4t'],
+    ['/support', '/docs/products/support'],
+    ['/docs/why-smartify', '/docs/products/why-smartify'],
+    ['/for-installers', '/docs/for-installers'],
+  ]) {
+    const moved = await fetch(base + from, { redirect: 'manual', signal: AbortSignal.timeout(30_000) });
+    assert.equal(moved.status, 308, from);
+    assert.equal(new URL(moved.headers.get('location'), base).pathname, to);
+    await get(to);
+  }
+
+  // Logo, icons, share image and photos named in the HTML must all exist.
+  for (const path of ['/docs/products', '/docs/products/panels/toq-4t', '/docs/products/gateways']) {
+    const html = await (await get(path)).text();
+    const assets = new Set([...html.matchAll(/(?:src|href|content)="((?:https:\/\/docs\.smartify\.in)?\/[^"]+\.(?:png|svg|ico)[^"]*)"/g)]
+      .map((match) => match[1].replace('https://docs.smartify.in', '').replaceAll('&amp;', '&')));
+    for (const name of ['/smartify-logo.svg', '/smartify-logo-white.svg', '/favicon.ico', '/apple-touch-icon.png', '/og-image.png']) {
+      assert.ok([...assets].some((asset) => asset.startsWith(name)), `${path} uses ${name}`);
+    }
+    for (const asset of assets) await get(asset);
+  }
+  const missing = await fetch(`${base}/docs/nope`, { signal: AbortSignal.timeout(30_000) });
+  assert.equal(missing.status, 404);
+  assert.match(await missing.text(), /This page does not exist/);
   console.log('Agent discovery HTTP tests passed');
 } finally {
   server.kill('SIGTERM');

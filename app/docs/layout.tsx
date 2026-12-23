@@ -39,15 +39,10 @@ export default function Layout({ children }: { children: ReactNode }) {
       tree={source.pageTree}
       nav={{
         title: (
-          <span className="flex items-center gap-2">
-            <Image
-              src="/logo.png"
-              alt="Smartify"
-              width={178}
-              height={48}
-              className="h-8 w-auto dark:[filter:brightness(0)_invert(1)]"
-            />
-          </span>
+          <>
+            <Image src="/smartify-logo.svg" alt="Smartify" width={126} height={28} className="h-7 w-auto dark:hidden" priority />
+            <Image src="/smartify-logo-white.svg" alt="Smartify" width={126} height={28} className="hidden h-7 w-auto dark:block" />
+          </>
         ),
         url: '/docs',
       }}

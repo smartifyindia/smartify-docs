@@ -33,6 +33,13 @@ export const metadata: Metadata = {
   authors: [{ name: 'Smartify', url: 'https://smartify.in' }],
   creator: 'Smartify',
   publisher: 'Smartify',
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: '48x48' },
+      { url: '/favicon.png', type: 'image/png', sizes: '512x512' },
+    ],
+    apple: { url: '/apple-touch-icon.png', sizes: '180x180' },
+  },
   openGraph: {
     type: 'website',
     locale: 'en_IN',
@@ -78,7 +85,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="icon" href="/favicon.ico" sizes="any" />
       </head>
       <body className={inter.variable}>
         <RootProvider theme={{ defaultTheme: 'light', disableTransitionOnChange: true }}>{children}</RootProvider>

@@ -22,31 +22,24 @@ const config = {
     const categories = [
       'switches', 'panels', 'retrofit', 'sensors',
       'gateways', 'ir-blasters', 'led-controllers',
-      'for-installers',
     ];
     const topLevel = [
       'getting-started', 'why-smartify', 'support', 'warranty',
     ];
+    const permanent = (source, destination) => ({ source, destination, permanent: true });
 
+    // Product pages moved under /docs/products. Send both older forms
+    // (/panels/... and /docs/panels/...) straight to the current page.
     return [
-      // Top-level pages: /getting-started → /docs/getting-started
-      ...topLevel.map((slug) => ({
-        source: `/${slug}`,
-        destination: `/docs/${slug}`,
-        permanent: true,
-      })),
-      // Category index: /gateways → /docs/gateways
-      ...categories.map((slug) => ({
-        source: `/${slug}`,
-        destination: `/docs/${slug}`,
-        permanent: true,
-      })),
-      // Product pages: /gateways/convergia → /docs/gateways/convergia
-      ...categories.map((slug) => ({
-        source: `/${slug}/:product`,
-        destination: `/docs/${slug}/:product`,
-        permanent: true,
-      })),
+      ...['', '/docs'].flatMap((prefix) => [
+        ...topLevel.map((slug) => permanent(`${prefix}/${slug}`, `/docs/products/${slug}`)),
+        ...categories.flatMap((slug) => [
+          permanent(`${prefix}/${slug}`, `/docs/products/${slug}`),
+          permanent(`${prefix}/${slug}/:product`, `/docs/products/${slug}/:product`),
+        ]),
+      ]),
+      permanent('/for-installers', '/docs/for-installers'),
+      permanent('/for-installers/:page', '/docs/for-installers/:page'),
     ];
   },
 };
